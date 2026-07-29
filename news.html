@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News — ZOON Motor Oil | 뉴스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 3 C 13 14 9 20 9 26 a11 11 0 0 0 22 0 C 31 20 27 14 20 3 Z" fill="%23E0262D"/></svg>'>
+</head>
+<body data-page="news">
+
+  <header class="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumbs"><a href="index.html" data-i18n="nav.home"></a> / <span data-i18n="newsPage.crumb"></span></div>
+      <h1 data-i18n="newsPage.title"></h1>
+      <p class="lead" data-i18n="newsPage.lead"></p>
+    </div>
+    <div class="kr-big">뉴스</div>
+  </section>
+
+  <section class="section" style="padding-top:70px">
+    <div class="container">
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    function renderNewsPage() {
+      const grid = document.getElementById("newsGrid");
+      const sorted = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
+      grid.innerHTML = sorted.map((n, i) => newsCardHTML(n, `d${i % 3}`)).join("");
+      observeReveals();
+    }
+    document.addEventListener("zoon:lang", renderNewsPage);
+  </script>
+</body>
+</html>

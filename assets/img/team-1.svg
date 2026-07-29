@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#F5F6F8"/>
+<circle cx="200" cy="150" r="62" fill="#DADCE2"/>
+<path d="M90 400 q 0 -130 110 -130 q 110 0 110 130 z" fill="#DADCE2"/>
+<circle cx="200" cy="150" r="62" fill="none" stroke="#E0262D" stroke-width="3"/>
+<text x="200" y="172" text-anchor="middle" font-family="Arial" font-size="46" font-weight="bold" fill="#E0262D">KJ</text>
+</svg>

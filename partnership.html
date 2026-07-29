@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partnership — ZOON Motor Oil | 파트너십</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 3 C 13 14 9 20 9 26 a11 11 0 0 0 22 0 C 31 20 27 14 20 3 Z" fill="%23E0262D"/></svg>'>
+</head>
+<body data-page="partnership">
+
+  <header class="site-header"></header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumbs"><a href="index.html" data-i18n="nav.home"></a> / <span data-i18n="pp.crumb"></span></div>
+      <h1 data-i18n="pp.title"></h1>
+      <p class="lead" data-i18n="pp.lead"></p>
+    </div>
+    <div class="kr-big">파트너십</div>
+  </section>
+
+  <!-- advantages -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag"><span data-i18n="pp.advTag"></span> <span class="kr" data-i18n="pp.advKr"></span></span>
+        <h2 class="section-title" data-i18n="pp.advTitle"></h2>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-card reveal"><div class="adv-icon">🗺️</div><h4 data-i18n="pp.adv1T"></h4><p data-i18n="pp.adv1P"></p></div>
+        <div class="adv-card reveal d1"><div class="adv-icon">🏅</div><h4 data-i18n="pp.adv2T"></h4><p data-i18n="pp.adv2P"></p></div>
+        <div class="adv-card reveal d2"><div class="adv-icon">📣</div><h4 data-i18n="pp.adv3T"></h4><p data-i18n="pp.adv3P"></p></div>
+        <div class="adv-card reveal"><div class="adv-icon">📈</div><h4 data-i18n="pp.adv4T"></h4><p data-i18n="pp.adv4P"></p></div>
+        <div class="adv-card reveal d1"><div class="adv-icon">🚢</div><h4 data-i18n="pp.adv5T"></h4><p data-i18n="pp.adv5P"></p></div>
+        <div class="adv-card reveal d2"><div class="adv-icon">🎓</div><h4 data-i18n="pp.adv6T"></h4><p data-i18n="pp.adv6P"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- form -->
+  <section class="section" style="padding-top:30px" id="partner-form">
+    <div class="container partner-form-wrap">
+      <div class="pf-info reveal">
+        <h3 data-i18n="pp.formTitle"></h3>
+        <p data-i18n="pp.formSub"></p>
+        <ul class="pf-contact">
+          <li><span class="ico">✉</span> <span id="ppEmail">partners@zoonoil.kr</span></li>
+          <li><span class="ico">☎</span> <span id="ppPhone">+82 2 555 0142</span></li>
+          <li><span class="ico">📍</span> <span data-i18n="footer.addr"></span></li>
+        </ul>
+      </div>
+      <form class="partner-form reveal d1" id="partnerForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label data-i18n="pp.fName"></label>
+            <input type="text" name="name" required data-i18n-ph="pp.phName">
+          </div>
+          <div class="field">
+            <label data-i18n="pp.fCompany"></label>
+            <input type="text" name="company" required data-i18n-ph="pp.phCompany">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label data-i18n="pp.fEmail"></label>
+            <input type="email" name="email" required data-i18n-ph="pp.phEmail">
+          </div>
+          <div class="field">
+            <label data-i18n="pp.fPhone"></label>
+            <input type="tel" name="phone" required data-i18n-ph="pp.phPhone">
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="pp.fCountry"></label>
+          <input type="text" name="country" required data-i18n-ph="pp.phCountry">
+        </div>
+        <div class="field">
+          <label data-i18n="pp.fMsg"></label>
+          <textarea name="message" data-i18n-ph="pp.phMsg"></textarea>
+        </div>
+        <div class="form-success" id="formSuccess" data-i18n="pp.success"></div>
+        <button type="submit" class="btn btn-gold" style="justify-content:center">
+          <span data-i18n="pp.submit"></span> <span class="arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer"></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    /* Applications are saved on the server (leads.json) and appear
+       in the admin panel under "Applications". */
+    document.addEventListener("zoon:lang", () => {
+      const st = window.SITE_CONTENT && window.SITE_CONTENT.settings;
+      if (!st) return;
+      if (st.partnersEmail) document.getElementById("ppEmail").textContent = st.partnersEmail;
+      if (st.phone) document.getElementById("ppPhone").textContent = st.phone;
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("partnerForm");
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        const lead = Object.fromEntries(new FormData(form).entries());
+        try {
+          await fetch("/api/leads", { method: "POST", body: JSON.stringify(lead) });
+        } catch (err) { /* static hosting without API — nothing to store */ }
+        document.getElementById("formSuccess").classList.add("show");
+        form.querySelectorAll("input, textarea").forEach(el => el.value = "");
+        document.getElementById("formSuccess").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  </script>
+</body>
+</html>

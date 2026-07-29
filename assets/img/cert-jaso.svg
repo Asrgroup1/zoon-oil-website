@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<circle cx="150" cy="150" r="130" fill="#FFFFFF" stroke="#E0262D" stroke-width="4"/>
+<circle cx="150" cy="150" r="106" fill="none" stroke="#E0262D" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"/>
+<text x="150" y="140" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#E0262D">JASO</text>
+<text x="150" y="182" text-anchor="middle" font-family="Arial" font-size="24" fill="#6A6F78">MA2</text>
+</svg>

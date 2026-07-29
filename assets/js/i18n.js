@@ -1,0 +1,567 @@
+/* ============================================================
+   ZOON — i18n dictionary (EN main / KO / RU)
+   Usage: elements carry data-i18n="key" (text) or
+   data-i18n-ph="key" (placeholder). Language persists in localStorage.
+   ============================================================ */
+
+const I18N = {
+  en: {
+    // nav
+    "nav.home": "Home",
+    "nav.about": "About Us",
+    "nav.catalogue": "Catalogue",
+    "nav.news": "News",
+    "nav.partnership": "Partnership",
+    "nav.certifications": "Certifications",
+    "nav.becomePartner": "Become a Partner",
+
+    // hero slides
+    "hero.s1.kr": "존 모터 오일",
+    "hero.s1.title": "The <span class='gold'>Gold Standard</span><br>of Engine Protection",
+    "hero.s1.sub": "Premium full-synthetic motor oils engineered in Korea for maximum performance and engine life.",
+    "hero.s2.kr": "대한민국 기술력",
+    "hero.s2.title": "Born in Korea.<br><span class='gold'>Built for the World.</span>",
+    "hero.s2.sub": "Advanced Korean lubricant technology trusted by drivers in 30+ countries.",
+    "hero.s3.kr": "레이싱 스피릿",
+    "hero.s3.title": "<span class='gold'>Race Proven.</span><br>Road Perfected.",
+    "hero.s3.sub": "Formulas tested under extreme racing conditions, refined for your everyday drive.",
+    "hero.cta.explore": "Explore Products",
+    "hero.cta.details": "Campaign Details",
+    "hero.scroll": "Scroll",
+
+    // stats
+    "stats.years": "Years of Expertise",
+    "stats.countries": "Export Countries",
+    "stats.products": "Product Lines",
+    "stats.partners": "Global Partners",
+
+    // about preview
+    "about.tag": "About Us",
+    "about.krTag": "회사소개",
+    "about.title": "Korean Precision.<br><span class='gold'>Golden Performance.</span>",
+    "about.p1": "ZOON Lubricants was founded in Seoul with one mission: to craft motor oils that meet the uncompromising standards of Korean engineering. Every drop is formulated with premium base stocks and advanced additive technology.",
+    "about.point1": "State-of-the-art blending facility in Korea",
+    "about.point2": "Certified by international standards — API, ACEA, ILSAC",
+    "about.point3": "Dedicated R&D lab with 40+ engineers",
+    "about.more": "Learn More About Us",
+    "about.since": "SINCE",
+
+    // products
+    "products.tag": "Hero Products",
+    "products.krTag": "대표 제품",
+    "products.title": "Our <span class='gold'>Flagship</span> Range",
+    "products.sub": "Engineered for every engine — from city compacts to heavy-duty fleets.",
+    "products.viewAll": "View Full Catalogue",
+    "products.details": "View Details",
+
+    // news
+    "news.tag": "Latest News",
+    "news.krTag": "최신 소식",
+    "news.title": "News & <span class='gold'>Stories</span>",
+    "news.all": "All News",
+    "news.readMore": "Read More",
+    "news.watch": "Watch Video",
+    "news.article": "Article",
+    "news.video": "Video",
+
+    // team
+    "team.tag": "Our Team",
+    "team.krTag": "우리 팀",
+    "team.title": "The People Behind <span class='gold'>the Gold</span>",
+    "team.sub": "Engineers, chemists and visionaries driving Korean lubricant innovation.",
+
+    // partner band
+    "partner.title": "Ready to Grow With ZOON?",
+    "partner.sub": "Join our global distribution network and bring Korean premium lubricants to your market.",
+    "partner.cta": "Become a Partner",
+
+    // footer
+    "footer.tagline": "Premium Korean motor oil brand. Engineered in Seoul, trusted worldwide.",
+    "footer.pages": "Pages",
+    "footer.products": "Products",
+    "footer.contact": "Contact",
+    "footer.addr": "42 Teheran-ro, Gangnam-gu,<br>Seoul, South Korea",
+    "footer.rights": "© 2026 ZOON Lubricants Co., Ltd. All rights reserved.",
+    "footer.made": "Made in Korea 🇰🇷",
+
+    // about page
+    "aboutPage.crumb": "About Us",
+    "aboutPage.title": "About <span class='gold'>ZOON</span>",
+    "aboutPage.lead": "A Korean lubricant house obsessed with purity, precision and performance since 2009.",
+    "aboutPage.mvTag": "Mission & Vision",
+    "aboutPage.mvKr": "미션 & 비전",
+    "aboutPage.missionT": "Our Mission",
+    "aboutPage.missionKr": "우리의 미션",
+    "aboutPage.missionP": "To protect every engine with the finest Korean lubricant technology — extending engine life, saving fuel and reducing emissions for drivers around the world.",
+    "aboutPage.visionT": "Our Vision",
+    "aboutPage.visionKr": "우리의 비전",
+    "aboutPage.visionP": "To become Asia's most trusted premium lubricant brand by 2030, setting the global benchmark for quality, innovation and sustainability.",
+    "aboutPage.catTag": "Product Categories",
+    "aboutPage.catKr": "제품 카테고리",
+    "aboutPage.catTitle": "What We <span class='gold'>Produce</span>",
+    "aboutPage.cat1T": "Passenger Car Motor Oil",
+    "aboutPage.cat1P": "Full-synthetic and synthetic-blend oils for gasoline, diesel, hybrid and LPG engines.",
+    "aboutPage.cat2T": "Heavy Duty Diesel Oil",
+    "aboutPage.cat2P": "High-endurance formulas for trucks, buses, construction and agricultural machinery.",
+    "aboutPage.cat3T": "Motorcycle Oil",
+    "aboutPage.cat3P": "JASO-certified 4T oils delivering crisp clutch feel and high-RPM protection.",
+    "aboutPage.cat4T": "Transmission & ATF",
+    "aboutPage.cat4P": "Smooth-shifting automatic and manual transmission fluids for modern drivetrains.",
+    "aboutPage.videoTag": "Brand Film",
+    "aboutPage.videoKr": "브랜드 필름",
+    "aboutPage.videoTitle": "Inside <span class='gold'>ZOON</span>",
+
+    // catalogue page
+    "cat.crumb": "Catalogue",
+    "cat.title": "Product <span class='gold'>Catalogue</span>",
+    "cat.lead": "Our complete range of Korean premium lubricants. Click any product for full specifications.",
+    "cat.filterOil": "Oil Type",
+    "cat.filterCar": "Vehicle Type",
+    "cat.all": "All",
+    "cat.fullsyn": "Full Synthetic",
+    "cat.semisyn": "Semi Synthetic",
+    "cat.mineral": "Mineral",
+    "cat.atf": "ATF / Gear",
+    "cat.passenger": "Passenger Car",
+    "cat.suv": "SUV / 4x4",
+    "cat.commercial": "Commercial / Truck",
+    "cat.moto": "Motorcycle",
+    "cat.found": "products found",
+    "cat.specs": "Specifications",
+    "cat.available": "Available Sizes",
+    "cat.related": "Other Products",
+
+    // news page
+    "newsPage.crumb": "News",
+    "newsPage.title": "ZOON <span class='gold'>News</span>",
+    "newsPage.lead": "Product launches, events and stories from the world of ZOON.",
+
+    // partnership page
+    "pp.crumb": "Partnership",
+    "pp.title": "Become a <span class='gold'>Partner</span>",
+    "pp.lead": "Distribute a premium Korean brand with strong margins, full marketing support and a dedicated export team.",
+    "pp.advTag": "Why ZOON",
+    "pp.advKr": "파트너 혜택",
+    "pp.advTitle": "Advantages of <span class='gold'>Working With Us</span>",
+    "pp.adv1T": "Exclusive Territory Rights",
+    "pp.adv1P": "Protected distribution zones so your investment grows without internal competition.",
+    "pp.adv2T": "Korean Premium Quality",
+    "pp.adv2P": "Products blended in Korea with internationally certified quality systems.",
+    "pp.adv3T": "Marketing Support",
+    "pp.adv3P": "POS materials, digital campaigns, and co-branded advertising budgets.",
+    "pp.adv4T": "Competitive Margins",
+    "pp.adv4P": "Attractive distributor pricing with volume-based incentive programs.",
+    "pp.adv5T": "Fast Global Logistics",
+    "pp.adv5P": "Efficient export operations from Busan port to 30+ countries.",
+    "pp.adv6T": "Technical Training",
+    "pp.adv6P": "Product training and technical support for your sales team, on-site or online.",
+    "pp.formTitle": "Let's Build Your Market Together",
+    "pp.formSub": "Fill in the form and our partnership department will contact you within 48 hours.",
+    "pp.fName": "Full Name",
+    "pp.fCompany": "Company",
+    "pp.fEmail": "Email",
+    "pp.fPhone": "Phone",
+    "pp.fCountry": "Country / City",
+    "pp.fMsg": "Message",
+    "pp.phName": "John Kim",
+    "pp.phCompany": "Your company name",
+    "pp.phEmail": "you@company.com",
+    "pp.phPhone": "+82 10 0000 0000",
+    "pp.phCountry": "e.g. Uzbekistan, Tashkent",
+    "pp.phMsg": "Tell us about your market and distribution experience...",
+    "pp.submit": "Send Application",
+    "pp.success": "✓ Thank you! Your application has been received. Our partnership team will contact you within 48 hours.",
+
+    // certifications page
+    "cert.crumb": "Certifications",
+    "cert.title": "Quality & <span class='gold'>Certifications</span>",
+    "cert.lead": "Every ZOON product is tested and certified against the world's most demanding standards.",
+    "cert.oemTag": "OEM Approvals",
+    "cert.oemKr": "OEM 승인",
+    "cert.oemTitle": "Approved by <span class='gold'>Leading Automakers</span>",
+    "cert.specTag": "Specifications",
+    "cert.specKr": "규격",
+    "cert.specTitle": "Industry <span class='gold'>Specifications</span>",
+    "cert.certTag": "Certifications",
+    "cert.certKr": "인증",
+    "cert.certTitle": "Our <span class='gold'>Certificates</span>"
+  },
+
+  ko: {
+    "nav.home": "홈",
+    "nav.about": "회사소개",
+    "nav.catalogue": "제품",
+    "nav.news": "뉴스",
+    "nav.partnership": "파트너십",
+    "nav.certifications": "인증",
+    "nav.becomePartner": "파트너 신청",
+
+    "hero.s1.kr": "ZOON MOTOR OIL",
+    "hero.s1.title": "엔진 보호의<br><span class='gold'>골드 스탠다드</span>",
+    "hero.s1.sub": "최고의 성능과 엔진 수명을 위해 한국에서 설계된 프리미엄 합성 엔진오일.",
+    "hero.s2.kr": "KOREAN TECHNOLOGY",
+    "hero.s2.title": "대한민국에서 태어나<br><span class='gold'>세계로 갑니다</span>",
+    "hero.s2.sub": "30개국 이상의 드라이버가 신뢰하는 한국 윤활유 기술.",
+    "hero.s3.kr": "RACING SPIRIT",
+    "hero.s3.title": "<span class='gold'>레이스에서 검증</span><br>도로에서 완성",
+    "hero.s3.sub": "극한의 레이싱 환경에서 테스트되고 일상 주행을 위해 완성된 포뮬러.",
+    "hero.cta.explore": "제품 보기",
+    "hero.cta.details": "캠페인 자세히",
+    "hero.scroll": "스크롤",
+
+    "stats.years": "년의 전문성",
+    "stats.countries": "수출 국가",
+    "stats.products": "제품 라인",
+    "stats.partners": "글로벌 파트너",
+
+    "about.tag": "회사소개",
+    "about.krTag": "ABOUT US",
+    "about.title": "한국의 정밀함,<br><span class='gold'>골드 퍼포먼스</span>",
+    "about.p1": "ZOON 윤활유는 한국 엔지니어링의 타협 없는 기준에 맞는 엔진오일을 만들겠다는 하나의 사명으로 서울에서 설립되었습니다. 모든 오일은 프리미엄 기유와 첨단 첨가제 기술로 배합됩니다.",
+    "about.point1": "한국 최첨단 블렌딩 시설",
+    "about.point2": "API, ACEA, ILSAC 국제 인증",
+    "about.point3": "40명 이상의 엔지니어가 있는 전용 R&D 연구소",
+    "about.more": "회사소개 더 보기",
+    "about.since": "설립",
+
+    "products.tag": "대표 제품",
+    "products.krTag": "HERO PRODUCTS",
+    "products.title": "<span class='gold'>플래그십</span> 라인업",
+    "products.sub": "도심형 승용차부터 대형 트럭까지, 모든 엔진을 위한 설계.",
+    "products.viewAll": "전체 카탈로그 보기",
+    "products.details": "자세히 보기",
+
+    "news.tag": "최신 소식",
+    "news.krTag": "LATEST NEWS",
+    "news.title": "뉴스 & <span class='gold'>스토리</span>",
+    "news.all": "전체 뉴스",
+    "news.readMore": "더 읽기",
+    "news.watch": "영상 보기",
+    "news.article": "기사",
+    "news.video": "영상",
+
+    "team.tag": "우리 팀",
+    "team.krTag": "OUR TEAM",
+    "team.title": "<span class='gold'>골드</span>를 만드는 사람들",
+    "team.sub": "한국 윤활유 혁신을 이끄는 엔지니어, 화학자, 비저너리.",
+
+    "partner.title": "ZOON과 함께 성장할 준비가 되셨나요?",
+    "partner.sub": "글로벌 유통 네트워크에 합류하여 한국 프리미엄 윤활유를 당신의 시장에 소개하세요.",
+    "partner.cta": "파트너 신청",
+
+    "footer.tagline": "프리미엄 한국 엔진오일 브랜드. 서울에서 설계되어 전 세계가 신뢰합니다.",
+    "footer.pages": "페이지",
+    "footer.products": "제품",
+    "footer.contact": "연락처",
+    "footer.addr": "서울특별시 강남구<br>테헤란로 42",
+    "footer.rights": "© 2026 ZOON Lubricants Co., Ltd. All rights reserved.",
+    "footer.made": "Made in Korea 🇰🇷",
+
+    "aboutPage.crumb": "회사소개",
+    "aboutPage.title": "<span class='gold'>ZOON</span> 소개",
+    "aboutPage.lead": "2009년부터 순도, 정밀함, 성능에 집착해온 한국 윤활유 하우스.",
+    "aboutPage.mvTag": "미션 & 비전",
+    "aboutPage.mvKr": "MISSION & VISION",
+    "aboutPage.missionT": "우리의 미션",
+    "aboutPage.missionKr": "OUR MISSION",
+    "aboutPage.missionP": "최고의 한국 윤활유 기술로 모든 엔진을 보호하여, 전 세계 드라이버의 엔진 수명을 연장하고 연료를 절약하며 배출가스를 줄입니다.",
+    "aboutPage.visionT": "우리의 비전",
+    "aboutPage.visionKr": "OUR VISION",
+    "aboutPage.visionP": "2030년까지 아시아에서 가장 신뢰받는 프리미엄 윤활유 브랜드가 되어 품질, 혁신, 지속가능성의 글로벌 기준을 세웁니다.",
+    "aboutPage.catTag": "제품 카테고리",
+    "aboutPage.catKr": "PRODUCT CATEGORIES",
+    "aboutPage.catTitle": "<span class='gold'>생산 제품</span>",
+    "aboutPage.cat1T": "승용차용 엔진오일",
+    "aboutPage.cat1P": "가솔린, 디젤, 하이브리드, LPG 엔진용 합성 및 합성 블렌드 오일.",
+    "aboutPage.cat2T": "대형 디젤 오일",
+    "aboutPage.cat2P": "트럭, 버스, 건설 및 농업 기계용 고내구성 포뮬러.",
+    "aboutPage.cat3T": "모터사이클 오일",
+    "aboutPage.cat3P": "정확한 클러치 감각과 고회전 보호를 제공하는 JASO 인증 4T 오일.",
+    "aboutPage.cat4T": "변속기 & ATF",
+    "aboutPage.cat4P": "현대적인 드라이브트레인을 위한 부드러운 변속의 자동/수동 변속기유.",
+    "aboutPage.videoTag": "브랜드 필름",
+    "aboutPage.videoKr": "BRAND FILM",
+    "aboutPage.videoTitle": "<span class='gold'>ZOON</span>의 안쪽",
+
+    "cat.crumb": "제품",
+    "cat.title": "제품 <span class='gold'>카탈로그</span>",
+    "cat.lead": "한국 프리미엄 윤활유 전체 라인업. 제품을 클릭하면 상세 규격을 볼 수 있습니다.",
+    "cat.filterOil": "오일 타입",
+    "cat.filterCar": "차량 타입",
+    "cat.all": "전체",
+    "cat.fullsyn": "100% 합성",
+    "cat.semisyn": "부분 합성",
+    "cat.mineral": "미네랄",
+    "cat.atf": "ATF / 기어",
+    "cat.passenger": "승용차",
+    "cat.suv": "SUV / 4x4",
+    "cat.commercial": "상용차 / 트럭",
+    "cat.moto": "모터사이클",
+    "cat.found": "개 제품",
+    "cat.specs": "규격",
+    "cat.available": "용량",
+    "cat.related": "다른 제품",
+
+    "newsPage.crumb": "뉴스",
+    "newsPage.title": "ZOON <span class='gold'>뉴스</span>",
+    "newsPage.lead": "ZOON의 제품 출시, 이벤트, 스토리.",
+
+    "pp.crumb": "파트너십",
+    "pp.title": "<span class='gold'>파트너</span> 되기",
+    "pp.lead": "높은 마진, 풀 마케팅 지원, 전담 수출팀과 함께 프리미엄 한국 브랜드를 유통하세요.",
+    "pp.advTag": "왜 ZOON인가",
+    "pp.advKr": "WHY ZOON",
+    "pp.advTitle": "<span class='gold'>파트너 혜택</span>",
+    "pp.adv1T": "독점 판매권",
+    "pp.adv1P": "내부 경쟁 없이 투자가 성장할 수 있는 보호된 유통 구역.",
+    "pp.adv2T": "한국 프리미엄 품질",
+    "pp.adv2P": "국제 인증 품질 시스템으로 한국에서 블렌딩된 제품.",
+    "pp.adv3T": "마케팅 지원",
+    "pp.adv3P": "POS 자료, 디지털 캠페인, 공동 브랜드 광고 예산.",
+    "pp.adv4T": "경쟁력 있는 마진",
+    "pp.adv4P": "물량 기반 인센티브 프로그램과 매력적인 유통 가격.",
+    "pp.adv5T": "빠른 글로벌 물류",
+    "pp.adv5P": "부산항에서 30개국 이상으로의 효율적인 수출 운영.",
+    "pp.adv6T": "기술 교육",
+    "pp.adv6P": "영업팀을 위한 현장 또는 온라인 제품 교육과 기술 지원.",
+    "pp.formTitle": "함께 시장을 만들어 갑시다",
+    "pp.formSub": "양식을 작성하시면 파트너십 부서에서 48시간 이내에 연락드립니다.",
+    "pp.fName": "성함",
+    "pp.fCompany": "회사명",
+    "pp.fEmail": "이메일",
+    "pp.fPhone": "전화번호",
+    "pp.fCountry": "국가 / 도시",
+    "pp.fMsg": "메시지",
+    "pp.phName": "홍길동",
+    "pp.phCompany": "회사명을 입력하세요",
+    "pp.phEmail": "you@company.com",
+    "pp.phPhone": "+82 10 0000 0000",
+    "pp.phCountry": "예: 우즈베키스탄, 타슈켄트",
+    "pp.phMsg": "귀하의 시장과 유통 경험에 대해 알려주세요...",
+    "pp.submit": "신청서 보내기",
+    "pp.success": "✓ 감사합니다! 신청서가 접수되었습니다. 파트너십 팀이 48시간 이내에 연락드리겠습니다.",
+
+    "cert.crumb": "인증",
+    "cert.title": "품질 & <span class='gold'>인증</span>",
+    "cert.lead": "모든 ZOON 제품은 세계에서 가장 엄격한 기준으로 테스트되고 인증됩니다.",
+    "cert.oemTag": "OEM 승인",
+    "cert.oemKr": "OEM APPROVALS",
+    "cert.oemTitle": "<span class='gold'>주요 자동차 제조사</span> 승인",
+    "cert.specTag": "규격",
+    "cert.specKr": "SPECIFICATIONS",
+    "cert.specTitle": "산업 <span class='gold'>규격</span>",
+    "cert.certTag": "인증",
+    "cert.certKr": "CERTIFICATIONS",
+    "cert.certTitle": "보유 <span class='gold'>인증서</span>"
+  },
+
+  ru: {
+    "nav.home": "Главная",
+    "nav.about": "О нас",
+    "nav.catalogue": "Каталог",
+    "nav.news": "Новости",
+    "nav.partnership": "Партнёрство",
+    "nav.certifications": "Сертификаты",
+    "nav.becomePartner": "Стать партнёром",
+
+    "hero.s1.kr": "존 모터 오일",
+    "hero.s1.title": "<span class='gold'>Золотой стандарт</span><br>защиты двигателя",
+    "hero.s1.sub": "Премиальные синтетические масла, разработанные в Корее для максимальной производительности и ресурса двигателя.",
+    "hero.s2.kr": "대한민국 기술력",
+    "hero.s2.title": "Рождено в Корее.<br><span class='gold'>Создано для мира.</span>",
+    "hero.s2.sub": "Передовые корейские технологии смазочных материалов, которым доверяют водители в 30+ странах.",
+    "hero.s3.kr": "레이싱 스피릿",
+    "hero.s3.title": "<span class='gold'>Проверено гонками.</span><br>Создано для дорог.",
+    "hero.s3.sub": "Формулы, испытанные в экстремальных гоночных условиях и доведённые до совершенства для повседневной езды.",
+    "hero.cta.explore": "Смотреть продукцию",
+    "hero.cta.details": "Подробнее о кампании",
+    "hero.scroll": "Листайте",
+
+    "stats.years": "Лет опыта",
+    "stats.countries": "Стран экспорта",
+    "stats.products": "Продуктовых линеек",
+    "stats.partners": "Партнёров в мире",
+
+    "about.tag": "О нас",
+    "about.krTag": "회사소개",
+    "about.title": "Корейская точность.<br><span class='gold'>Золотая производительность.</span>",
+    "about.p1": "Компания ZOON Lubricants была основана в Сеуле с одной миссией: создавать моторные масла, соответствующие бескомпромиссным стандартам корейской инженерии. Каждая капля произведена из премиальных базовых масел с передовыми присадками.",
+    "about.point1": "Современный завод по смешиванию в Корее",
+    "about.point2": "Международные сертификаты — API, ACEA, ILSAC",
+    "about.point3": "Собственная R&D-лаборатория, 40+ инженеров",
+    "about.more": "Узнать больше о нас",
+    "about.since": "С",
+
+    "products.tag": "Флагманы",
+    "products.krTag": "대표 제품",
+    "products.title": "Наша <span class='gold'>флагманская</span> линейка",
+    "products.sub": "Для любого двигателя — от городских компактов до тяжёлой техники.",
+    "products.viewAll": "Весь каталог",
+    "products.details": "Подробнее",
+
+    "news.tag": "Новости",
+    "news.krTag": "최신 소식",
+    "news.title": "Новости и <span class='gold'>события</span>",
+    "news.all": "Все новости",
+    "news.readMore": "Читать далее",
+    "news.watch": "Смотреть видео",
+    "news.article": "Статья",
+    "news.video": "Видео",
+
+    "team.tag": "Наша команда",
+    "team.krTag": "우리 팀",
+    "team.title": "Люди, создающие <span class='gold'>золото</span>",
+    "team.sub": "Инженеры, химики и визионеры корейской индустрии смазочных материалов.",
+
+    "partner.title": "Готовы расти вместе с ZOON?",
+    "partner.sub": "Присоединяйтесь к нашей глобальной дистрибьюторской сети и представьте корейские премиальные масла на вашем рынке.",
+    "partner.cta": "Стать партнёром",
+
+    "footer.tagline": "Премиальный корейский бренд моторных масел. Разработано в Сеуле, признано во всём мире.",
+    "footer.pages": "Страницы",
+    "footer.products": "Продукция",
+    "footer.contact": "Контакты",
+    "footer.addr": "42 Teheran-ro, Gangnam-gu,<br>Сеул, Южная Корея",
+    "footer.rights": "© 2026 ZOON Lubricants Co., Ltd. Все права защищены.",
+    "footer.made": "Сделано в Корее 🇰🇷",
+
+    "aboutPage.crumb": "О нас",
+    "aboutPage.title": "О компании <span class='gold'>ZOON</span>",
+    "aboutPage.lead": "Корейский производитель смазочных материалов, одержимый чистотой, точностью и производительностью с 2009 года.",
+    "aboutPage.mvTag": "Миссия и видение",
+    "aboutPage.mvKr": "미션 & 비전",
+    "aboutPage.missionT": "Наша миссия",
+    "aboutPage.missionKr": "우리의 미션",
+    "aboutPage.missionP": "Защищать каждый двигатель с помощью лучших корейских технологий — продлевая ресурс двигателя, экономя топливо и снижая выбросы для водителей по всему миру.",
+    "aboutPage.visionT": "Наше видение",
+    "aboutPage.visionKr": "우리의 비전",
+    "aboutPage.visionP": "К 2030 году стать самым надёжным премиальным брендом смазочных материалов в Азии, задавая мировой стандарт качества, инноваций и устойчивого развития.",
+    "aboutPage.catTag": "Категории продукции",
+    "aboutPage.catKr": "제품 카테고리",
+    "aboutPage.catTitle": "Что мы <span class='gold'>производим</span>",
+    "aboutPage.cat1T": "Масла для легковых авто",
+    "aboutPage.cat1P": "Синтетические и полусинтетические масла для бензиновых, дизельных, гибридных и LPG двигателей.",
+    "aboutPage.cat2T": "Масла для тяжёлой техники",
+    "aboutPage.cat2P": "Формулы повышенной выносливости для грузовиков, автобусов, строительной и сельхозтехники.",
+    "aboutPage.cat3T": "Мотоциклетные масла",
+    "aboutPage.cat3P": "Масла 4T с сертификацией JASO — чёткая работа сцепления и защита на высоких оборотах.",
+    "aboutPage.cat4T": "Трансмиссия и ATF",
+    "aboutPage.cat4P": "Жидкости для АКПП и МКПП, обеспечивающие плавное переключение современных трансмиссий.",
+    "aboutPage.videoTag": "Фильм о бренде",
+    "aboutPage.videoKr": "브랜드 필름",
+    "aboutPage.videoTitle": "Внутри <span class='gold'>ZOON</span>",
+
+    "cat.crumb": "Каталог",
+    "cat.title": "Каталог <span class='gold'>продукции</span>",
+    "cat.lead": "Полная линейка корейских премиальных масел. Нажмите на продукт для просмотра характеристик.",
+    "cat.filterOil": "Тип масла",
+    "cat.filterCar": "Тип транспорта",
+    "cat.all": "Все",
+    "cat.fullsyn": "Синтетика",
+    "cat.semisyn": "Полусинтетика",
+    "cat.mineral": "Минеральное",
+    "cat.atf": "ATF / Трансмиссия",
+    "cat.passenger": "Легковой",
+    "cat.suv": "SUV / 4x4",
+    "cat.commercial": "Грузовой",
+    "cat.moto": "Мотоцикл",
+    "cat.found": "продуктов найдено",
+    "cat.specs": "Характеристики",
+    "cat.available": "Доступные объёмы",
+    "cat.related": "Другие продукты",
+
+    "newsPage.crumb": "Новости",
+    "newsPage.title": "Новости <span class='gold'>ZOON</span>",
+    "newsPage.lead": "Запуски продуктов, события и истории из мира ZOON.",
+
+    "pp.crumb": "Партнёрство",
+    "pp.title": "Станьте <span class='gold'>партнёром</span>",
+    "pp.lead": "Дистрибуция премиального корейского бренда: высокая маржа, полная маркетинговая поддержка и выделенная экспортная команда.",
+    "pp.advTag": "Почему ZOON",
+    "pp.advKr": "파트너 혜택",
+    "pp.advTitle": "Преимущества <span class='gold'>работы с нами</span>",
+    "pp.adv1T": "Эксклюзивные территории",
+    "pp.adv1P": "Защищённые зоны дистрибуции — ваши инвестиции растут без внутренней конкуренции.",
+    "pp.adv2T": "Корейское премиум-качество",
+    "pp.adv2P": "Продукция производится в Корее по международно сертифицированным системам качества.",
+    "pp.adv3T": "Маркетинговая поддержка",
+    "pp.adv3P": "POS-материалы, digital-кампании и бюджеты на совместную рекламу.",
+    "pp.adv4T": "Выгодная маржа",
+    "pp.adv4P": "Привлекательные дистрибьюторские цены и бонусные программы за объёмы.",
+    "pp.adv5T": "Быстрая логистика",
+    "pp.adv5P": "Эффективные экспортные операции из порта Пусан в 30+ стран.",
+    "pp.adv6T": "Техническое обучение",
+    "pp.adv6P": "Обучение по продуктам и техподдержка вашей команды — на месте или онлайн.",
+    "pp.formTitle": "Построим ваш рынок вместе",
+    "pp.formSub": "Заполните форму — отдел партнёрства свяжется с вами в течение 48 часов.",
+    "pp.fName": "Ф.И.О.",
+    "pp.fCompany": "Компания",
+    "pp.fEmail": "Email",
+    "pp.fPhone": "Телефон",
+    "pp.fCountry": "Страна / Город",
+    "pp.fMsg": "Сообщение",
+    "pp.phName": "Иван Ким",
+    "pp.phCompany": "Название вашей компании",
+    "pp.phEmail": "you@company.com",
+    "pp.phPhone": "+998 90 000 00 00",
+    "pp.phCountry": "напр. Узбекистан, Ташкент",
+    "pp.phMsg": "Расскажите о вашем рынке и опыте дистрибуции...",
+    "pp.submit": "Отправить заявку",
+    "pp.success": "✓ Спасибо! Ваша заявка получена. Команда партнёрства свяжется с вами в течение 48 часов.",
+
+    "cert.crumb": "Сертификаты",
+    "cert.title": "Качество и <span class='gold'>сертификаты</span>",
+    "cert.lead": "Каждый продукт ZOON протестирован и сертифицирован по самым строгим мировым стандартам.",
+    "cert.oemTag": "Одобрения OEM",
+    "cert.oemKr": "OEM 승인",
+    "cert.oemTitle": "Одобрено <span class='gold'>ведущими автопроизводителями</span>",
+    "cert.specTag": "Спецификации",
+    "cert.specKr": "규격",
+    "cert.specTitle": "Отраслевые <span class='gold'>спецификации</span>",
+    "cert.certTag": "Сертификаты",
+    "cert.certKr": "인증",
+    "cert.certTitle": "Наши <span class='gold'>сертификаты</span>"
+  }
+};
+
+const LANGS = ["en", "ko", "ru"];
+
+function getLang() {
+  const saved = localStorage.getItem("zoon-lang");
+  return LANGS.includes(saved) ? saved : "en";
+}
+
+function setLang(lang) {
+  if (!LANGS.includes(lang)) lang = "en";
+  localStorage.setItem("zoon-lang", lang);
+  applyLang();
+}
+
+function t(key) {
+  const lang = getLang();
+  return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+}
+
+/* Pick a localized field from a data object: { en, ko, ru } */
+function tf(obj) {
+  const lang = getLang();
+  return obj[lang] || obj.en;
+}
+
+function applyLang() {
+  const lang = getLang();
+  document.documentElement.lang = lang === "ko" ? "ko" : lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.innerHTML = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    el.placeholder = t(el.dataset.i18nPh);
+  });
+  document.querySelectorAll(".lang-switch button").forEach(b => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+
+  // let pages re-render dynamic (data-driven) content
+  document.dispatchEvent(new CustomEvent("zoon:lang", { detail: { lang } }));
+}
