@@ -54,6 +54,11 @@
         </ul>
       </div>
       <form class="partner-form reveal d1" id="partnerForm" novalidate>
+        <!-- honeypot: hidden from real visitors, bots often fill every field -->
+        <div style="position:absolute;left:-9999px" aria-hidden="true">
+          <label for="ppWebsite">Website</label>
+          <input type="text" id="ppWebsite" name="website" tabindex="-1" autocomplete="off">
+        </div>
         <div class="form-row">
           <div class="field">
             <label data-i18n="pp.fName"></label>

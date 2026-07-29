@@ -17,20 +17,97 @@
    and news.html additionally get JSON-LD ItemList structured data
    built from the products/news arrays (with per-item overrides).
 
-   NOTE: there is no authentication — this server is meant for
-   local use. Before putting the admin on a public server, add
-   auth (e.g. basic password) or keep admin.html/server private.
+   SECURITY: the admin panel (/admin.html + its JS/CSS) and every
+   content-mutating API route require HTTP Basic Auth. Set the
+   ADMIN_USER / ADMIN_PASS environment variables before deploying —
+   see README.md. If unset, a random password is generated on every
+   startup and printed to the console (fine for local use, but you
+   will lose it on restart, so set real env vars in production).
+   Repeated failed logins from the same IP are temporarily blocked.
    ============================================================ */
 
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 
 const ROOT = __dirname;
 const PORT = process.env.PORT || 4173;
 const CONTENT_FILE = path.join(ROOT, "content.json");
 const LEADS_FILE = path.join(ROOT, "leads.json");
 const UPLOAD_DIR = path.join(ROOT, "assets", "img", "uploads");
+
+/* ---------- admin credentials ---------- */
+const ADMIN_USER = process.env.ADMIN_USER || "admin";
+const ADMIN_PASS = process.env.ADMIN_PASS || crypto.randomBytes(9).toString("base64url");
+if (!process.env.ADMIN_PASS) {
+  console.log("\n⚠️  ADMIN_PASS environment variable not set — using a one-time generated password.");
+  console.log("   This changes every restart. Set ADMIN_USER / ADMIN_PASS for a permanent login:\n");
+  console.log(`   Admin username: ${ADMIN_USER}`);
+  console.log(`   Admin password: ${ADMIN_PASS}\n`);
+}
+
+/* ---------- brute-force protection ---------- */
+const LOGIN_ATTEMPTS = new Map(); // ip -> { count, blockedUntil }
+const MAX_ATTEMPTS = 6;
+const BLOCK_MS = 10 * 60 * 1000; // 10 minutes
+
+function clientIp(req) {
+  const fwd = req.headers["x-forwarded-for"];
+  if (fwd) return fwd.split(",")[0].trim();
+  return req.socket.remoteAddress || "unknown";
+}
+
+function isBlocked(ip) {
+  const rec = LOGIN_ATTEMPTS.get(ip);
+  return !!(rec && rec.blockedUntil && rec.blockedUntil > Date.now());
+}
+
+function recordFailure(ip) {
+  const rec = LOGIN_ATTEMPTS.get(ip) || { count: 0, blockedUntil: 0 };
+  rec.count += 1;
+  if (rec.count >= MAX_ATTEMPTS) rec.blockedUntil = Date.now() + BLOCK_MS;
+  LOGIN_ATTEMPTS.set(ip, rec);
+}
+
+function clearFailures(ip) { LOGIN_ATTEMPTS.delete(ip); }
+
+/* constant-time credential compare (avoids leaking correctness via timing) */
+function safeEqual(a, b) {
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+/* returns true if the request is authenticated as admin; otherwise sends
+   a 401/429 response itself and returns false */
+function requireAdmin(req, res) {
+  const ip = clientIp(req);
+  if (isBlocked(ip)) {
+    send(res, 429, JSON.stringify({ error: "Too many failed attempts. Try again later." }));
+    return false;
+  }
+  const header = req.headers.authorization || "";
+  const m = /^Basic\s+(.+)$/.exec(header);
+  let user = "", pass = "";
+  if (m) {
+    const decoded = Buffer.from(m[1], "base64").toString("utf8");
+    const idx = decoded.indexOf(":");
+    if (idx >= 0) { user = decoded.slice(0, idx); pass = decoded.slice(idx + 1); }
+  }
+  if (m && safeEqual(user, ADMIN_USER) && safeEqual(pass, ADMIN_PASS)) {
+    clearFailures(ip);
+    return true;
+  }
+  recordFailure(ip);
+  res.writeHead(401, {
+    "Content-Type": "text/plain",
+    "WWW-Authenticate": 'Basic realm="ZOON Admin"'
+  });
+  res.end("Authentication required");
+  return false;
+}
 
 /* maps each static HTML file to its key in content.json → seo.pages */
 const PAGE_SEO_KEY = {
@@ -57,10 +134,17 @@ const MIME = {
   ".woff2": "font/woff2"
 };
 
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Referrer-Policy": "strict-origin-when-cross-origin"
+};
+
 function send(res, code, body, type) {
   res.writeHead(code, {
     "Content-Type": type || "application/json; charset=utf-8",
-    "Cache-Control": "no-store"
+    "Cache-Control": "no-store",
+    ...SECURITY_HEADERS
   });
   res.end(body);
 }
@@ -160,6 +244,15 @@ function injectHead(html, extraHTML) {
 }
 
 const server = http.createServer((req, res) => {
+  try {
+    return handleRequest(req, res);
+  } catch (e) {
+    console.error("Request handler error:", e);
+    if (!res.headersSent) send(res, 500, JSON.stringify({ error: "internal error" }));
+  }
+});
+
+function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const p = url.pathname;
 
@@ -170,6 +263,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (p === "/api/content" && req.method === "POST") {
+    if (!requireAdmin(req, res)) return;
     return readBody(req, 10, raw => {
       if (raw == null) return sendJSON(res, 413, { error: "too large" });
       let json;
@@ -183,6 +277,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (p === "/api/upload" && req.method === "POST") {
+    if (!requireAdmin(req, res)) return;
     return readBody(req, 15, raw => {
       if (raw == null) return sendJSON(res, 413, { error: "too large" });
       let body;
@@ -200,6 +295,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (p === "/api/leads" && req.method === "GET") {
+    if (!requireAdmin(req, res)) return;
     return sendJSON(res, 200, readJSON(LEADS_FILE, []));
   }
 
@@ -208,6 +304,9 @@ const server = http.createServer((req, res) => {
       if (raw == null) return sendJSON(res, 413, { error: "too large" });
       let lead;
       try { lead = JSON.parse(raw); } catch (e) { return sendJSON(res, 400, { error: "invalid JSON" }); }
+      // honeypot: real visitors never fill this hidden field — bots often do.
+      // Pretend success so the bot doesn't learn to skip the field.
+      if (String(lead.website || "").trim() !== "") return sendJSON(res, 200, { ok: true });
       const leads = readJSON(LEADS_FILE, []);
       leads.unshift({
         id: Date.now(),
@@ -225,6 +324,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (p === "/api/leads" && req.method === "DELETE") {
+    if (!requireAdmin(req, res)) return;
     const id = Number(url.searchParams.get("id"));
     const leads = readJSON(LEADS_FILE, []).filter(l => l.id !== id);
     fs.writeFileSync(LEADS_FILE, JSON.stringify(leads, null, 2));
@@ -234,6 +334,11 @@ const server = http.createServer((req, res) => {
   /* ---------- static files ---------- */
   let filePath = decodeURIComponent(p);
   if (filePath === "/") filePath = "/index.html";
+
+  // the admin page and its scripts/styles require the same login as the API
+  const ADMIN_ASSETS = ["/admin.html", "/assets/js/admin.js", "/assets/css/admin.css"];
+  if (ADMIN_ASSETS.includes(filePath) && !requireAdmin(req, res)) return;
+
   const abs = path.normalize(path.join(ROOT, filePath));
   if (!abs.startsWith(ROOT)) return send(res, 403, "Forbidden", "text/plain");
 
@@ -258,15 +363,20 @@ const server = http.createServer((req, res) => {
         if (content && pageKey === "news" && Array.isArray(content.news)) {
           html = injectHead(html, buildItemListSchema("news", content.news));
         }
-        res.writeHead(200, { "Content-Type": MIME[ext] });
+        res.writeHead(200, { "Content-Type": MIME[ext], ...SECURITY_HEADERS });
         return res.end(html);
       }
 
-      res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
+      res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream", ...SECURITY_HEADERS });
       res.end(buf);
     });
   });
-});
+}
+
+/* a single bad request must never take the whole site down for every
+   visitor — log it and return a generic 500 instead of crashing */
+process.on("uncaughtException", err => console.error("Uncaught exception:", err));
+process.on("unhandledRejection", err => console.error("Unhandled rejection:", err));
 
 server.listen(PORT, () => {
   console.log(`ZOON site:  http://localhost:${PORT}`);

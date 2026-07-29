@@ -10,12 +10,35 @@ node server.js
 ```
 
 - Website: **http://localhost:4173**
-- Admin panel: **http://localhost:4173/admin.html**
+- Admin panel: **http://localhost:4173/admin.html** (login required — see Security below)
 
 The server (plain Node.js, no dependencies) serves the site and stores:
 - `content.json` — all editable content (a `.bak` backup is kept on every save)
 - `leads.json` — partner applications submitted through the website form
 - `assets/img/uploads/` — images uploaded from the admin panel
+
+## Security
+
+The admin panel and every content-changing API route require a login
+(HTTP Basic Auth). Set these **before deploying** (in Render: Dashboard →
+your service → **Environment**):
+
+| Variable | Purpose |
+|---|---|
+| `ADMIN_USER` | Admin username |
+| `ADMIN_PASS` | Admin password — pick something long and unique |
+
+If you run `node server.js` locally without setting them, a random
+password is generated and printed to the terminal on every startup —
+convenient for testing, but it changes on every restart, so always set
+real values in production.
+
+Also built in:
+- **Brute-force protection** — 6 wrong login attempts from the same IP blocks it for 10 minutes.
+- **Spam protection** on the partner form — a hidden field bots tend to auto-fill; real
+  submissions are unaffected.
+- **Security headers** (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) on every response.
+- A single bad request can't crash the server for other visitors — errors are caught and logged instead.
 
 ## Admin panel
 
@@ -42,10 +65,6 @@ data (`Product`/`NewsArticle` JSON-LD) embedded in `catalogue.html`/`news.html`,
 which is what allows Google to show rich results, and (2) the browser tab title
 while that item's window is open. Leave them blank to fall back to the item's own
 name/description automatically.
-
-⚠️ The admin has **no login/password** — it is meant for local use. Before hosting
-it publicly, add authentication to `server.js` (or don't upload `admin.html`/`server.js`
-and deploy only the static site with the final `content.json`).
 
 **Deploying to static hosting** (Netlify, GitHub Pages, shared hosting): edit
 everything locally in the admin, then upload the whole folder *except* `server.js`,
