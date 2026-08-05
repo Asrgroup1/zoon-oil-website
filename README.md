@@ -1,113 +1,107 @@
 # ZOON Motor Oil — Website + Admin Panel
 
-Modern trilingual (EN / 한국어 / RU) website for the Korean motor oil brand **ZOON**,
-with a built-in admin panel that edits all site content.
+Trilingual (EN / 한국어 / RU) website for the Korean motor oil brand **ZOON**, with
+a built-in admin panel. Pure static HTML/CSS/JS — no build step, no Node server.
+All content lives in **Supabase** (database + image storage + admin login) and is
+read directly from the browser, both on the public site and in the admin panel.
 
-## How to run
+- **Hosting:** [Vercel](https://vercel.com) — deploys automatically on every push to `main`
+- **Data:** [Supabase](https://supabase.com) — Postgres tables + Storage + Auth
+- **Repo:** github.com/Asrgroup1/zoon-oil-website
 
-```bash
-node server.js
+## How it fits together
+
+```
+Browser (any visitor)  ──┐
+                          ├──▶  Supabase (public read via Row Level Security)
+Admin panel (logged in) ─┘          + public insert-only on the partner-leads table
+                                     + full read/write once logged in via Supabase Auth
 ```
 
-- Website: **http://localhost:4173**
-- Admin panel: **http://localhost:4173/admin.html** (login required — see Security below)
+There is no backend server. `assets/js/supabase-client.js` holds the Supabase
+project URL and **publishable key** (safe to expose — it only grants what the
+database's Row Level Security policies allow, see `supabase/setup.sql`).
 
-The server (plain Node.js, no dependencies) serves the site and stores:
-- `content.json` — all editable content (a `.bak` backup is kept on every save)
-- `leads.json` — partner applications submitted through the website form
-- `assets/img/uploads/` — images uploaded from the admin panel
+## One-time setup (already done for this project — for reference)
 
-## Security
+1. **Supabase project** created, schema + seed data loaded by running
+   `supabase/setup.sql` in Supabase Dashboard → SQL Editor. Re-running it is
+   safe (every insert uses `ON CONFLICT DO UPDATE`).
+2. **Admin login** created in Supabase Dashboard → Authentication → Users →
+   Add user (email + password, "Auto confirm" checked). This is the *only*
+   login the admin panel accepts — there is no public sign-up.
+3. **Vercel project** created, GitHub repo imported, Application Preset set to
+   **Other** (the site is static files, not a Node app).
 
-The admin panel and every content-changing API route require a login
-(HTTP Basic Auth). Set these **before deploying** (in Render: Dashboard →
-your service → **Environment**):
+## Running locally
 
-| Variable | Purpose |
-|---|---|
-| `ADMIN_USER` | Admin username |
-| `ADMIN_PASS` | Admin password — pick something long and unique |
+No install needed — it's static files. Any static server works, e.g.:
 
-If you run `node server.js` locally without setting them, a random
-password is generated and printed to the terminal on every startup —
-convenient for testing, but it changes on every restart, so always set
-real values in production.
+```bash
+npx serve .
+```
 
-Also built in:
-- **Brute-force protection** — 6 wrong login attempts from the same IP blocks it for 10 minutes.
-- **Spam protection** on the partner form — a hidden field bots tend to auto-fill; real
-  submissions are unaffected.
-- **Security headers** (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) on every response.
-- A single bad request can't crash the server for other visitors — errors are caught and logged instead.
+Then open `http://localhost:3000`. The site talks to the *real* Supabase
+project (same one Vercel uses) — there's no separate local database.
 
 ## Admin panel
 
-Everything is editable: hero slides (texts + banner images), statistics, products,
-news (photo articles or YouTube videos), team, certifications (OEM / specs / certificates),
-**SEO**, contacts and the brand film. Multilingual fields have EN / KO / RU tabs at the top.
-Press **Save** — open site tabs update instantly (BroadcastChannel), other visitors
-see changes on their next page load. "Applications" shows everyone who filled the
-partner form.
+**`/admin.html`** — requires the Supabase Auth login created above. Covers:
+hero slides, statistics, products, news (photo articles or YouTube videos),
+team, certifications (OEM / specs / certificates), **SEO**, and settings
+(contacts, brand film). Multilingual fields have EN / KO / RU tabs at the top.
+Press **Save** — every table is fully rewritten from what's on screen, open
+site tabs update instantly (BroadcastChannel), other visitors see changes on
+their next page load. **Applications** shows everyone who filled the partner
+form, pulled live from the `leads` table.
 
 ### SEO section
 
-The **🔍 SEO** tab lets you set, per page (Home, About, Catalogue, News, Partnership,
-Certifications), the exact **Title**, **Meta Description** and **Keywords** search
-engines show — plus an **index / noindex** switch to hide a page from Google entirely.
-These are written straight into the page's HTML by `server.js` on every request, so
-Google sees them without needing to run any JavaScript.
+Per page (Home, About, Catalogue, News, Partnership, Certifications): **Title**,
+**Meta Description**, **Keywords**, and an **index / noindex** switch. Because
+there's no server to inject these into the raw HTML, they're applied by
+JavaScript right after the page loads (`applyPageSEO()` in `main.js`) — Google's
+renderer picks these up, but this is a deliberate trade-off of the no-backend
+architecture (a server-rendered page would be marginally more SEO-robust).
 
-Each **product** and **news post** also has its own optional SEO fields (open the
-item in the Products/News section and scroll to the "🔍 SEO" part at the bottom).
-Products and news currently open in an on-page window rather than their own URL, so
-these overrides feed two things instead of a separate indexable page: (1) structured
-data (`Product`/`NewsArticle` JSON-LD) embedded in `catalogue.html`/`news.html`,
-which is what allows Google to show rich results, and (2) the browser tab title
-while that item's window is open. Leave them blank to fall back to the item's own
-name/description automatically.
-
-**Deploying to static hosting** (Netlify, GitHub Pages, shared hosting): edit
-everything locally in the admin, then upload the whole folder *except* `server.js`,
-`admin.html`, `assets/js/admin.js` and `leads.json`. The site reads the uploaded
-`content.json` directly, so all your edits are live. (The partner form only stores
-applications when the Node server runs — on static hosting connect Formspree instead.)
-
-## Pages
-
-| File | Page |
-|---|---|
-| `index.html` | Homepage — 3-banner hero slider, stats, about preview, hero products, latest news, team, partner CTA |
-| `about.html` | Mission/vision, stats, product categories, YouTube brand film, team |
-| `catalogue.html` | All products with oil-type & vehicle-type filters; click a product for the detail window (4-photo slider, specs, sizes, related products) |
-| `news.html` | All news; click a card for the detail window (photo article or YouTube video + article) |
-| `partnership.html` | Advantages + become-a-partner contact form |
-| `certifications.html` | OEM approvals, industry specifications, certificates |
+Each **product** and **news post** has its own optional SEO fields (open the
+item in Products/News, scroll to "🔍 SEO"). Since products/news open in an
+on-page window rather than their own URL, these feed: (1) JSON-LD structured
+data injected into `catalogue.html`/`news.html` for rich results, and (2) the
+browser tab title while that item's window is open. Leave blank to fall back
+to the item's own name/description.
 
 ## Editing content
 
-Use the **admin panel** — it covers hero slides, stats, products, news, team,
-certifications, contacts and videos. Two things still live in code:
+Use the **admin panel** for everything except:
 
 - **UI labels / translations** (menu names, section headings, button texts) —
-  `assets/js/i18n.js` (`en`, `ko`, `ru` blocks). The third language is currently
-  Russian; to change it, replace the `ru` block and the `РУ` button label in `assets/js/main.js`.
-- **Built-in fallback content** (used only when no `content.json` is available) — `assets/js/data.js`.
+  `assets/js/i18n.js` (`en`, `ko`, `ru` blocks).
+- **Built-in fallback content** (used only if Supabase is unreachable) —
+  `assets/js/data.js`.
+
+## Database schema
+
+See `supabase/setup.sql` — tables for `hero_slides`, `stats`, `products`,
+`news`, `team_members`, `settings`, `cert_oem`, `cert_specs`, `cert_cards`,
+`seo_pages`, `leads`, plus Row Level Security policies (public read-only on
+content, public insert-only on `leads`, full access once authenticated) and
+the `zoon-images` Storage bucket admin uploads go to.
 
 ## Replacing placeholder images
 
-All images in `assets/img/` are generated SVG placeholders. Replace them with real
-photos using the **Upload image** buttons in the admin panel (recommended), or swap
-the files directly:
-
-- `banner-1..3.svg` — homepage hero campaign banners (recommend ≥1920×900 JPG)
-- `about-banner.svg` — about preview photo
-- `p1-1.svg … p8-4.svg` — product photos, 4 per product (square, ≥800×800)
-- `news-1..5.svg` — news cover images (16:9)
-- `team-1..4.svg` — team portraits
-- `cert-*.svg` — certificate badges
+All images in `assets/img/` are generated SVG placeholders. Replace them with
+real photos using the **Upload image** buttons in the admin panel (goes to
+Supabase Storage) — no manual file swapping needed.
 
 ## Partner form
 
-Applications submitted on the Partnership page are saved to `leads.json` and shown
-in the admin panel under **📥 Applications** (with a counter badge). On static hosting
-without the Node server, connect [Formspree](https://formspree.io) or a similar service.
+Submissions on the Partnership page insert directly into Supabase's `leads`
+table (public insert-only — visitors can never read other applications) and
+appear in the admin panel under **📥 Applications**. A hidden honeypot field
+silently drops bot submissions.
+
+## `content.json`
+
+Kept in the repo as a historical snapshot — it's what `supabase/setup.sql`
+was generated from. The live site no longer reads it.

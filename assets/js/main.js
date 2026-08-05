@@ -92,10 +92,13 @@ function buildFooter() {
   <div class="footer-kr">존</div>`;
 }
 
-/* ---------- editable content (loaded from /api/content) ----------
-   The admin panel (admin.html) saves everything to content.json via
-   server.js. If the API is unreachable (e.g. plain static hosting),
-   the site silently falls back to the defaults in data.js/i18n.js. */
+/* ---------- editable content (loaded from Supabase) ----------
+   The admin panel (admin.html) writes directly to Supabase tables
+   (see supabase/setup.sql). Every visitor's page load queries those
+   same tables (read-only, via Row Level Security) and reassembles a
+   content object with the exact shape the rest of this file expects.
+   If Supabase is unreachable, the site falls back to the built-in
+   defaults in data.js/i18n.js. */
 
 window.SITE_CONTENT = null;
 
@@ -164,15 +167,119 @@ function applyContent(c) {
 }
 
 async function loadContent() {
-  // admin server API first, then plain content.json (static hosting),
-  // then null → built-in defaults from data.js/i18n.js
-  for (const url of ["/api/content", "content.json"]) {
-    try {
-      const r = await fetch(url, { cache: "no-store" });
-      if (r.ok) return await r.json();
-    } catch (e) { /* try next source */ }
+  try {
+    const [
+      heroRes, statsRes, productsRes, newsRes, teamRes,
+      settingsRes, oemRes, specsRes, cardsRes, seoRes
+    ] = await Promise.all([
+      sb.from("hero_slides").select("*").order("id"),
+      sb.from("stats").select("*").order("id"),
+      sb.from("products").select("*").order("sort_order"),
+      sb.from("news").select("*").order("date", { ascending: false }),
+      sb.from("team_members").select("*").order("id"),
+      sb.from("settings").select("*").eq("id", 1).maybeSingle(),
+      sb.from("cert_oem").select("*").order("id"),
+      sb.from("cert_specs").select("*").order("id"),
+      sb.from("cert_cards").select("*").order("id"),
+      sb.from("seo_pages").select("*")
+    ]);
+    if (heroRes.error) throw heroRes.error;
+
+    const seoPages = {};
+    (seoRes.data || []).forEach(p => {
+      seoPages[p.page_key] = { title: p.title, description: p.description, keywords: p.keywords, noindex: p.noindex };
+    });
+
+    const s = settingsRes.data;
+
+    return {
+      hero: (heroRes.data || []).map(h => ({ kr: h.kr, title: h.title, sub: h.sub, image: h.image })),
+      stats: (statsRes.data || []).map(x => ({ value: x.value, suffix: x.suffix, label: x.label })),
+      products: (productsRes.data || []).map(p => ({
+        id: p.id, name: p.name, visc: p.visc, oilType: p.oil_type, carType: p.car_type,
+        liters: p.liters, hero: p.hero, images: p.images, desc: p.description, specs: p.specs,
+        seo: { title: p.seo_title, description: p.seo_description, keywords: p.seo_keywords }
+      })),
+      news: (newsRes.data || []).map(n => ({
+        id: n.id, kind: n.kind, date: n.date, image: n.image, youtubeId: n.youtube_id,
+        title: n.title, excerpt: n.excerpt, body: n.body,
+        seo: { title: n.seo_title, description: n.seo_description, keywords: n.seo_keywords }
+      })),
+      team: (teamRes.data || []).map(m => ({ photo: m.photo, name: m.name, role: m.role, kr: m.kr })),
+      settings: s ? {
+        brandFilmId: s.brand_film_id, email: s.email, phone: s.phone,
+        partnersEmail: s.partners_email, address: s.address
+      } : {},
+      certs: {
+        oem: (oemRes.data || []).map(o => ({ name: o.name, spec: o.spec })),
+        specs: (specsRes.data || []).map(x => ({ name: x.name, desc: x.description, tag: x.tag })),
+        cards: (cardsRes.data || []).map(x => ({ img: x.img, title: x.title, desc: x.description }))
+      },
+      seo: { pages: seoPages }
+    };
+  } catch (e) {
+    console.error("Failed to load content from Supabase:", e);
+    return null;
   }
-  return null;
+}
+
+/* ---------- client-side SEO (title/meta/JSON-LD) ----------
+   With no server rendering the page, these are set after content
+   loads. Search engines that execute JavaScript (Google's renderer
+   does) will still index them; this is a deliberate trade-off the
+   Vercel + Supabase, no-backend architecture accepts. */
+
+function setMetaTag(name, content) {
+  if (!content) return;
+  let el = document.querySelector(`meta[name="${name}"]`);
+  if (!el) { el = document.createElement("meta"); el.setAttribute("name", name); document.head.appendChild(el); }
+  el.setAttribute("content", content);
+}
+
+function applyPageSEO(c) {
+  const pageKey = document.body.dataset.page;
+  const seo = c && c.seo && c.seo.pages && c.seo.pages[pageKey];
+  if (!seo) return;
+  const lang = getLang();
+  const title = seo.title && (seo.title[lang] || seo.title.en);
+  const desc = seo.description && (seo.description[lang] || seo.description.en);
+  const kw = seo.keywords && (seo.keywords[lang] || seo.keywords.en);
+  if (title) document.title = title;
+  setMetaTag("description", desc);
+  setMetaTag("keywords", kw);
+  setMetaTag("robots", seo.noindex ? "noindex, nofollow" : "index, follow");
+}
+
+/* JSON-LD structured data for the catalogue/news listing pages —
+   items open in an on-page modal rather than their own URL, so this
+   is what lets Google associate rich Product/Article data with the
+   page. Per-item SEO overrides (from the admin) take priority. */
+function injectJsonLd(kind, items) {
+  if (!items || !items.length) return;
+  const entries = items.map((it, i) => {
+    if (kind === "product") {
+      const name = (it.seo && it.seo.title && it.seo.title.en) || `${it.name} ${it.visc}`;
+      const description = (it.seo && it.seo.description && it.seo.description.en) || (it.desc && it.desc.en) || "";
+      return {
+        "@type": "ListItem", position: i + 1,
+        item: { "@type": "Product", name, description, image: it.images && it.images[0], brand: { "@type": "Brand", name: "ZOON" } }
+      };
+    }
+    const name = (it.seo && it.seo.title && it.seo.title.en) || (it.title && it.title.en);
+    const description = (it.seo && it.seo.description && it.seo.description.en) || (it.excerpt && it.excerpt.en) || "";
+    return {
+      "@type": "ListItem", position: i + 1,
+      item: { "@type": "NewsArticle", headline: name, description, image: it.image, datePublished: it.date }
+    };
+  });
+  const schema = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: entries };
+  const old = document.getElementById("zoonJsonLd");
+  if (old) old.remove();
+  const script = document.createElement("script");
+  script.type = "application/ld+json";
+  script.id = "zoonJsonLd";
+  script.textContent = JSON.stringify(schema);
+  document.head.appendChild(script);
 }
 
 /* ---------- scroll reveal ---------- */
@@ -411,7 +518,12 @@ document.addEventListener("click", e => {
 /* ---------- boot ---------- */
 document.addEventListener("DOMContentLoaded", async () => {
   // load editable content first so header/footer/pages render with it
-  applyContent(await loadContent());
+  const content = await loadContent();
+  applyContent(content);
+  applyPageSEO(content);
+  const page = document.body.dataset.page;
+  if (page === "catalogue") injectJsonLd("product", PRODUCTS);
+  if (page === "news") injectJsonLd("news", NEWS);
 
   const header = document.querySelector(".site-header");
   if (header) header.innerHTML = buildHeader();
@@ -422,10 +534,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     new BroadcastChannel("zoon-content").onmessage = (e) => {
       applyContent(e.data);
+      applyPageSEO(e.data);
+      if (page === "catalogue") injectJsonLd("product", PRODUCTS);
+      if (page === "news") injectJsonLd("news", NEWS);
       if (footer) footer.innerHTML = buildFooter();
       applyLang();
     };
   } catch (err) { /* old browser — refresh manually */ }
+
+  document.addEventListener("zoon:lang", () => applyPageSEO(window.SITE_CONTENT));
 
   // language switch
   document.querySelectorAll(".lang-switch button").forEach(b =>

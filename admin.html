@@ -10,10 +10,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/admin.css">
   <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 3 C 13 14 9 20 9 26 a11 11 0 0 0 22 0 C 31 20 27 14 20 3 Z" fill="%23E0262D"/></svg>'>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-client.js"></script>
 </head>
 <body>
 
-<div class="admin-layout">
+<!-- ============ login gate ============ -->
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" class="login-logo">
+      <defs><linearGradient id="ld" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF5A60"/><stop offset="1" stop-color="#B01E24"/>
+      </linearGradient></defs>
+      <path d="M20 3 C 13 14 9 20 9 26 a11 11 0 0 0 22 0 C 31 20 27 14 20 3 Z" fill="url(#ld)"/>
+    </svg>
+    <h1>ZOON Admin</h1>
+    <p class="login-sub">Kirish uchun login va parolni kiriting</p>
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email" required autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Parol</label>
+      <input type="password" name="password" required autocomplete="current-password">
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <button type="submit" class="btn btn-red" style="justify-content:center;width:100%">Kirish</button>
+  </form>
+</div>
+
+<div class="admin-layout" style="display:none">
 
   <!-- ============ sidebar ============ -->
   <aside class="sidebar">
@@ -41,6 +67,7 @@
     <div class="sb-foot">
       ZOON Content Manager<br>
       <a href="index.html" target="_blank">Open website ↗</a>
+      <button class="logout-link" id="logoutBtn">Chiqish ↩</button>
     </div>
   </aside>
 

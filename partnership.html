@@ -99,10 +99,13 @@
 
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-client.js"></script>
   <script src="assets/js/main.js"></script>
   <script>
-    /* Applications are saved on the server (leads.json) and appear
-       in the admin panel under "Applications". */
+    /* Applications are inserted directly into Supabase (public insert-only
+       policy — see supabase/setup.sql) and appear in the admin panel under
+       "Applications". */
     document.addEventListener("zoon:lang", () => {
       const st = window.SITE_CONTENT && window.SITE_CONTENT.settings;
       if (!st) return;
@@ -115,10 +118,16 @@
       form.addEventListener("submit", async e => {
         e.preventDefault();
         if (!form.checkValidity()) { form.reportValidity(); return; }
-        const lead = Object.fromEntries(new FormData(form).entries());
-        try {
-          await fetch("/api/leads", { method: "POST", body: JSON.stringify(lead) });
-        } catch (err) { /* static hosting without API — nothing to store */ }
+        const data = Object.fromEntries(new FormData(form).entries());
+        // honeypot: real visitors never fill this hidden field
+        if (String(data.website || "").trim() === "") {
+          try {
+            await sb.from("leads").insert({
+              name: data.name, company: data.company, email: data.email,
+              phone: data.phone, country: data.country, message: data.message
+            });
+          } catch (err) { /* offline — still show success so the visitor isn't blocked */ }
+        }
         document.getElementById("formSuccess").classList.add("show");
         form.querySelectorAll("input, textarea").forEach(el => el.value = "");
         document.getElementById("formSuccess").scrollIntoView({ behavior: "smooth", block: "center" });

@@ -1,8 +1,9 @@
 /* ============================================================
    ZOON Admin — content manager
-   Loads content.json via /api/content, edits it in memory,
-   saves back via POST. Open site tabs update live through
-   BroadcastChannel("zoon-content").
+   Loads content from Supabase tables, edits it in memory, saves
+   back with a full-replace per table. Requires Supabase Auth login
+   (see the #loginScreen gate below). Open site tabs update live
+   through BroadcastChannel("zoon-content").
    ============================================================ */
 
 let C = null;            // content being edited
@@ -106,27 +107,21 @@ function imgSlot(get, set, opts = {}) {
     const f = document.createElement("input");
     f.type = "file";
     f.accept = "image/*";
-    f.onchange = () => {
+    f.onchange = async () => {
       const file = f.files[0];
       if (!file) return;
-      const r = new FileReader();
-      r.onload = async () => {
-        try {
-          const res = await fetch("/api/upload", {
-            method: "POST",
-            body: JSON.stringify({ name: file.name, data: r.result })
-          });
-          const j = await res.json();
-          if (!j.ok) throw new Error(j.error || "upload failed");
-          set(j.path);
-          inp.value = j.path;
-          img.src = j.path;
-          img.style.opacity = 1;
-          markDirty();
-          toast("Image uploaded ✓");
-        } catch (e) { toast("Upload failed: " + e.message, true); }
-      };
-      r.readAsDataURL(file);
+      try {
+        const fileName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9_.-]+/g, "-")}`;
+        const { error } = await sb.storage.from("zoon-images").upload(fileName, file, { upsert: false });
+        if (error) throw error;
+        const { data } = sb.storage.from("zoon-images").getPublicUrl(fileName);
+        set(data.publicUrl);
+        inp.value = data.publicUrl;
+        img.src = data.publicUrl;
+        img.style.opacity = 1;
+        markDirty();
+        toast("Image uploaded ✓");
+      } catch (e) { toast("Upload failed: " + (e.message || e), true); }
     };
     f.click();
   });
@@ -640,7 +635,7 @@ function renderLeads(root) {
       </div>`);
     card.querySelector(".btn-danger").addEventListener("click", async () => {
       if (!confirm("Delete this application?")) return;
-      await fetch(`/api/leads?id=${l.id}`, { method: "DELETE" });
+      await sb.from("leads").delete().eq("id", l.id);
       await loadLeads();
       render();
     });
@@ -657,8 +652,12 @@ function parseYouTube(v) {
 
 async function loadLeads() {
   try {
-    const r = await fetch("/api/leads", { cache: "no-store" });
-    LEADS = r.ok ? await r.json() : [];
+    const { data, error } = await sb.from("leads").select("*").order("created_at", { ascending: false });
+    if (error) throw error;
+    LEADS = (data || []).map(l => ({
+      id: l.id, date: l.created_at, name: l.name, company: l.company,
+      email: l.email, phone: l.phone, country: l.country, message: l.message
+    }));
   } catch (e) { LEADS = []; }
   const b = $("#leadBadge");
   b.style.display = LEADS.length ? "inline-block" : "none";
@@ -683,7 +682,7 @@ function render() {
   const root = $("#content");
   root.innerHTML = "";
   if (!C) {
-    root.appendChild(h(`<div class="empty-note"><div class="big">⚠️</div>Could not load content.<br>Make sure the site is running via <b>node server.js</b> (not a plain static server).</div>`));
+    root.appendChild(h(`<div class="empty-note"><div class="big">⚠️</div>Could not load content from Supabase.<br>Check your internet connection and that supabase/setup.sql has been run.</div>`));
     return;
   }
   const [ico, name] = SECTIONS[SEC];
@@ -702,17 +701,84 @@ function go(sec) {
   window.scrollTo(0, 0);
 }
 
-/* ---------- save / discard ---------- */
+/* ---------- save / discard ----------
+   Every table is fully replaced on save (delete-all then insert-all).
+   These collections are small (a handful to a few dozen rows), so a
+   full replace is simpler and safer than diffing changes row by row —
+   there's no risk of a deleted item's row surviving because it was
+   missed by a diff. */
+
+async function sbCheck(promise, label) {
+  const { error } = await promise;
+  if (error) throw new Error(`${label}: ${error.message}`);
+}
+
 async function save() {
   try {
-    const r = await fetch("/api/content", { method: "POST", body: JSON.stringify(C) });
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.error || "save failed");
+    await sbCheck(sb.from("hero_slides").delete().gt("id", 0), "hero");
+    await sbCheck(sb.from("hero_slides").insert(
+      C.hero.map((s, i) => ({ id: i + 1, kr: s.kr, title: s.title, sub: s.sub, image: s.image }))
+    ), "hero");
+
+    await sbCheck(sb.from("stats").delete().gt("id", 0), "stats");
+    await sbCheck(sb.from("stats").insert(
+      C.stats.map((s, i) => ({ id: i + 1, value: s.value, suffix: s.suffix, label: s.label }))
+    ), "stats");
+
+    await sbCheck(sb.from("products").delete().neq("id", "__none__"), "products");
+    if (C.products.length) {
+      await sbCheck(sb.from("products").insert(C.products.map((p, i) => ({
+        id: p.id, name: p.name, visc: p.visc, oil_type: p.oilType, car_type: p.carType,
+        liters: p.liters, hero: p.hero, images: p.images, description: p.desc, specs: p.specs,
+        seo_title: p.seo.title, seo_description: p.seo.description, seo_keywords: p.seo.keywords,
+        sort_order: i
+      }))), "products");
+    }
+
+    await sbCheck(sb.from("news").delete().neq("id", "__none__"), "news");
+    if (C.news.length) {
+      await sbCheck(sb.from("news").insert(C.news.map(n => ({
+        id: n.id, kind: n.kind, date: n.date, image: n.image, youtube_id: n.youtubeId || null,
+        title: n.title, excerpt: n.excerpt, body: n.body,
+        seo_title: n.seo.title, seo_description: n.seo.description, seo_keywords: n.seo.keywords
+      }))), "news");
+    }
+
+    await sbCheck(sb.from("team_members").delete().gt("id", 0), "team");
+    if (C.team.length) {
+      await sbCheck(sb.from("team_members").insert(
+        C.team.map((m, i) => ({ id: i + 1, photo: m.photo, name: m.name, role: m.role, kr: m.kr }))
+      ), "team");
+    }
+
+    await sbCheck(sb.from("settings").upsert({
+      id: 1, brand_film_id: C.settings.brandFilmId, email: C.settings.email,
+      phone: C.settings.phone, partners_email: C.settings.partnersEmail, address: C.settings.address
+    }), "settings");
+
+    await sbCheck(sb.from("cert_oem").delete().gt("id", 0), "cert_oem");
+    if (C.certs.oem.length) {
+      await sbCheck(sb.from("cert_oem").insert(C.certs.oem.map((o, i) => ({ id: i + 1, name: o.name, spec: o.spec }))), "cert_oem");
+    }
+    await sbCheck(sb.from("cert_specs").delete().gt("id", 0), "cert_specs");
+    if (C.certs.specs.length) {
+      await sbCheck(sb.from("cert_specs").insert(C.certs.specs.map((s, i) => ({ id: i + 1, name: s.name, description: s.desc, tag: s.tag }))), "cert_specs");
+    }
+    await sbCheck(sb.from("cert_cards").delete().gt("id", 0), "cert_cards");
+    if (C.certs.cards.length) {
+      await sbCheck(sb.from("cert_cards").insert(C.certs.cards.map((c, i) => ({ id: i + 1, img: c.img, title: c.title, description: c.desc }))), "cert_cards");
+    }
+
+    const seoRows = Object.entries(C.seo.pages).map(([key, p]) => ({
+      page_key: key, title: p.title, description: p.description, keywords: p.keywords, noindex: p.noindex
+    }));
+    if (seoRows.length) await sbCheck(sb.from("seo_pages").upsert(seoRows), "seo_pages");
+
     clearDirty();
     toast("Saved ✓ — the website is updated");
     try { new BroadcastChannel("zoon-content").postMessage(C); } catch (e) {}
   } catch (e) {
-    toast("Save failed: " + e.message, true);
+    toast("Save failed: " + (e.message || e), true);
   }
 }
 
@@ -726,12 +792,102 @@ async function discard() {
 
 async function loadContent() {
   try {
-    const r = await fetch("/api/content", { cache: "no-store" });
-    C = r.ok ? await r.json() : null;
-  } catch (e) { C = null; }
+    const [heroRes, statsRes, productsRes, newsRes, teamRes, settingsRes, oemRes, specsRes, cardsRes, seoRes] = await Promise.all([
+      sb.from("hero_slides").select("*").order("id"),
+      sb.from("stats").select("*").order("id"),
+      sb.from("products").select("*").order("sort_order"),
+      sb.from("news").select("*").order("date", { ascending: false }),
+      sb.from("team_members").select("*").order("id"),
+      sb.from("settings").select("*").eq("id", 1).maybeSingle(),
+      sb.from("cert_oem").select("*").order("id"),
+      sb.from("cert_specs").select("*").order("id"),
+      sb.from("cert_cards").select("*").order("id"),
+      sb.from("seo_pages").select("*")
+    ]);
+    if (heroRes.error) throw heroRes.error;
+
+    const seoPages = {};
+    (seoRes.data || []).forEach(p => {
+      seoPages[p.page_key] = { title: p.title, description: p.description, keywords: p.keywords, noindex: p.noindex };
+    });
+    const s = settingsRes.data;
+
+    C = {
+      hero: (heroRes.data || []).map(h => ({ kr: h.kr, title: h.title, sub: h.sub, image: h.image })),
+      stats: (statsRes.data || []).map(x => ({ value: x.value, suffix: x.suffix, label: x.label })),
+      products: (productsRes.data || []).map(p => ({
+        id: p.id, name: p.name, visc: p.visc, oilType: p.oil_type, carType: p.car_type,
+        liters: p.liters, hero: p.hero, images: p.images, desc: p.description, specs: p.specs,
+        seo: { title: p.seo_title, description: p.seo_description, keywords: p.seo_keywords }
+      })),
+      news: (newsRes.data || []).map(n => ({
+        id: n.id, kind: n.kind, date: n.date, image: n.image, youtubeId: n.youtube_id,
+        title: n.title, excerpt: n.excerpt, body: n.body,
+        seo: { title: n.seo_title, description: n.seo_description, keywords: n.seo_keywords }
+      })),
+      team: (teamRes.data || []).map(m => ({ photo: m.photo, name: m.name, role: m.role, kr: m.kr })),
+      settings: s ? {
+        brandFilmId: s.brand_film_id, email: s.email, phone: s.phone,
+        partnersEmail: s.partners_email, address: s.address
+      } : {},
+      certs: {
+        oem: (oemRes.data || []).map(o => ({ name: o.name, spec: o.spec })),
+        specs: (specsRes.data || []).map(x => ({ name: x.name, desc: x.description, tag: x.tag })),
+        cards: (cardsRes.data || []).map(x => ({ img: x.img, title: x.title, desc: x.description }))
+      },
+      seo: { pages: seoPages }
+    };
+  } catch (e) {
+    console.error("Failed to load content:", e);
+    C = null;
+  }
+}
+
+/* ---------- authentication (Supabase Auth) ---------- */
+function showLogin(message) {
+  document.querySelector(".admin-layout").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+  document.getElementById("loginError").textContent = message || "";
+}
+function showApp() {
+  document.querySelector(".admin-layout").style.display = "flex";
+  document.getElementById("loginScreen").style.display = "none";
+}
+
+async function initAuth() {
+  const { data } = await sb.auth.getSession();
+  if (!data.session) { showLogin(); return false; }
+  showApp();
+  return true;
+}
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = e.target.email.value.trim();
+  const password = e.target.password.value;
+  const btn = e.target.querySelector("button[type=submit]");
+  btn.disabled = true;
+  document.getElementById("loginError").textContent = "";
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  btn.disabled = false;
+  if (error) { document.getElementById("loginError").textContent = "Login yoki parol noto'g'ri."; return; }
+  boot();
+});
+
+async function logout() {
+  await sb.auth.signOut();
+  showLogin();
 }
 
 /* ---------- boot ---------- */
+async function boot() {
+  const authed = await initAuth();
+  if (!authed) return;
+
+  await Promise.all([loadContent(), loadLeads()]);
+  render();
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll("#sbNav button").forEach(b =>
     b.addEventListener("click", () => go(b.dataset.sec)));
@@ -745,8 +901,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#saveBtn").addEventListener("click", save);
   $("#saveTop").addEventListener("click", save);
   $("#discardBtn").addEventListener("click", discard);
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (logoutBtn) logoutBtn.addEventListener("click", logout);
   window.addEventListener("beforeunload", e => { if (DIRTY) e.preventDefault(); });
 
-  await Promise.all([loadContent(), loadLeads()]);
-  render();
+  await boot();
 });

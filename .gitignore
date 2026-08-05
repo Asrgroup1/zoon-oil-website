@@ -1,11 +1,6 @@
-# runtime-generated data — not source code, shouldn't be in version control
-leads.json
-content.json.bak
-content.json.pre-seo-backup
-
 # OS / editor junk
 .DS_Store
 Thumbs.db
 
-# dependencies (server.js has none today, but just in case)
+# just in case any tooling is ever added
 node_modules/
