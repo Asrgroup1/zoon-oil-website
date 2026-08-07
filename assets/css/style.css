@@ -222,9 +222,8 @@ ul { list-style: none; }
 }
 .hero-slide.active { opacity: 1; pointer-events: auto; }
 .hero-slide img.hero-bg {
-  position: absolute;
-  top: 0; right: 0;
-  width: 50%; height: 100%;
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
   object-fit: contain;
   object-position: right center;
 }
@@ -242,7 +241,7 @@ ul { list-style: none; }
   flex-direction: column;
   justify-content: center;
   gap: 22px;
-  max-width: 580px;
+  max-width: 700px;
 }
 .hero-kr {
   font-size: 15px;
