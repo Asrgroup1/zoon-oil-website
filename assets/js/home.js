@@ -56,7 +56,7 @@
 function renderHome() {
   const prodWrap = document.getElementById("heroProducts");
   if (prodWrap) {
-    prodWrap.innerHTML = PRODUCTS.filter(p => p.hero).slice(0, 4).map(productCardHTML).join("");
+    prodWrap.innerHTML = PRODUCTS.filter(p => p.hero).slice(0, 4).map(p => productCardHTML(p, { badge: false })).join("");
   }
 
   const newsWrap = document.getElementById("homeNews");
