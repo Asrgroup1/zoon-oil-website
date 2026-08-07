@@ -223,12 +223,10 @@ ul { list-style: none; }
 .hero-slide.active { opacity: 1; pointer-events: auto; }
 .hero-slide img.hero-bg {
   position: absolute;
-  top: 50%; right: 0;
-  transform: translateY(-50%);
-  width: 46%;
-  height: auto;
-  max-height: 90%;
+  top: 0; right: 0;
+  width: 50%; height: 100%;
   object-fit: contain;
+  object-position: right center;
 }
 .hero-slide::after {
   content: "";
