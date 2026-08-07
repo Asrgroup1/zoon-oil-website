@@ -1131,6 +1131,8 @@ ul { list-style: none; }
   .hero-arrows { display: none; }
   .scroll-hint { display: none; }
   .lang-switch button { padding: 7px 10px; font-size: 11.5px; }
+  .hero-actions { flex-wrap: nowrap; gap: 8px; }
+  .hero-actions .btn { flex: 1 1 0; min-width: 0; padding: 12px 8px; font-size: 12px; gap: 6px; justify-content: center; white-space: nowrap; }
 }
 
 /* ---------- accessibility: respect reduced-motion ---------- */
