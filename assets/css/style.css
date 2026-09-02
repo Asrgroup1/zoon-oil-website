@@ -1168,30 +1168,39 @@ ul { list-style: none; }
 
   /* ---- hero: copy in the upper half, product photo across the bottom ---- */
   :root { --hdr-h: 67px; }
-  .hero { height: 78vh; min-height: 540px; }
-  /* 50vw band, bottom-anchored: the photo spans the full width and can never
-     grow tall enough to reach the copy, whatever its aspect ratio */
+  /* banner-style hero: the photo fills the whole block edge to edge and the
+     copy sits on top of it, small, over the light left side of the shot */
+  /* a wide, shallow banner keeps the crop gentle, which leaves the light
+     left third of the shot free for the copy to sit on */
+  .hero { height: 72vw; min-height: 275px; }
   .hero-slide img.hero-bg {
-    top: auto; bottom: 0; height: 50vw;
-    object-position: center bottom;
+    top: 0; bottom: 0; height: 100%;
+    object-fit: cover;
+    object-position: 68% center;
   }
   .hero-slide::after {
-    background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0.9) 45%, rgba(255,255,255,0) 68%),
-                linear-gradient(0deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 10%);
+    background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.82) 38%, rgba(255,255,255,0.25) 66%, rgba(255,255,255,0) 88%);
   }
   .hero-content {
     justify-content: center;
-    padding: 0 6% 50vw 0;   /* bottom padding reserves the photo band */
-    gap: 13px;
+    padding: 0 4% 20px 0;   /* keeps the buttons clear of the slider dots */
+    gap: 8px;
     max-width: 100%;
   }
-  .hero-kr { font-size: 11px; letter-spacing: 4px; }
-  .hero-title { font-size: clamp(27px, 8.4vw, 34px); line-height: 1.1; letter-spacing: -0.5px; }
-  .hero-sub { font-size: 14px; max-width: 330px; }
-  .hero-actions { margin-top: 4px; }
-  .hero-actions .btn { padding: 12px 14px; font-size: 12.5px; }
-  .hero-nav { bottom: 14px; gap: 8px; }
-  .hero-dot { width: 30px; height: 3px; }
+  .hero-kr { font-size: 9.5px; letter-spacing: 3px; }
+  /* the text keeps to the clear side; the buttons are opaque so they may
+     run wider and sit over the photo */
+  .hero-title { font-size: 19px; line-height: 1.15; letter-spacing: -0.3px; max-width: 56%; }
+  .hero-sub {
+    font-size: 11.5px; max-width: 52%; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .hero-actions { margin-top: 3px; }
+  .hero-actions .btn { padding: 10px 14px; font-size: 11.5px; gap: 6px; }
+  /* the outline button now sits over the photo, so give it a solid fill */
+  .hero-actions .btn-ghost { background: rgba(255,255,255,0.94); border-color: rgba(28,29,33,0.14); }
+  .hero-nav { bottom: 7px; gap: 7px; }
+  .hero-dot { width: 24px; height: 3px; }
   .hero-arrows { display: none; }
   .scroll-hint { display: none; }
 
