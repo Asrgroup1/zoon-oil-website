@@ -363,11 +363,11 @@ function closeModal() {
 }
 
 /* ---------- product card & modal (shared by home + catalogue) ---------- */
-function productCardHTML(p) {
+function productCardHTML(p, { badge = true } = {}) {
   return `
   <article class="product-card reveal" data-product="${p.id}">
     <div class="product-thumb">
-      <span class="product-type-badge">${t(OIL_TYPE_KEY[p.oilType])}</span>
+      ${badge ? `<span class="product-type-badge">${t(OIL_TYPE_KEY[p.oilType])}</span>` : ""}
       <img src="${p.images[0]}" alt="${p.name} ${p.visc}" loading="lazy">
     </div>
     <div class="product-info">
