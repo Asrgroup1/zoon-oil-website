@@ -242,7 +242,7 @@ ul { list-style: none; }
   flex-direction: column;
   justify-content: center;
   gap: 22px;
-  max-width: 620px;
+  max-width: 540px;
   margin: 0 0 0 max(4%, calc((100% - 1240px) / 2));
 }
 .hero-kr {
