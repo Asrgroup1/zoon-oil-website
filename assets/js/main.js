@@ -33,6 +33,7 @@ function buildHeader() {
     <nav class="main-nav" id="mainNav">
       ${nav.map(([href, key, id]) =>
         `<a href="${href}" class="${page === id ? "active" : ""}" data-i18n="${key}"></a>`).join("")}
+      <a href="partnership.html" class="btn btn-gold nav-cta" data-i18n="nav.becomePartner"></a>
     </nav>
     <div class="header-right">
       <div class="lang-switch">
