@@ -21,6 +21,9 @@
   --grad-red: linear-gradient(135deg, #FF5A60 0%, #E0262D 45%, #B01E24 100%);
   --shadow-card: 0 4px 18px rgba(28, 29, 33, 0.06);
   --shadow-red: 0 8px 26px rgba(224, 38, 45, 0.28);
+  /* height of the fixed header; the hero slides start below it so the
+     navbar never sits on top of the product photo */
+  --hdr-h: 93px;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -156,6 +159,13 @@ ul { list-style: none; }
 
 .header-right { display: flex; align-items: center; gap: 16px; }
 
+/* CTA that lives inside the mobile menu overlay (hidden on desktop, where
+   .header-cta in the header bar serves the same purpose). The colour rules
+   are more specific than `.main-nav a`, which would otherwise grey it out. */
+.nav-cta { display: none; }
+.main-nav .nav-cta { color: #FFFFFF; background: var(--red); }
+.main-nav .nav-cta:hover { color: #FFFFFF; background: var(--red-dark); }
+
 .lang-switch {
   display: flex;
   border: 1px solid var(--line);
@@ -210,13 +220,14 @@ ul { list-style: none; }
   position: relative;
   height: 100vh;
   min-height: 620px;
-  padding-top: 110px;
   overflow: hidden;
   background: var(--bg-2);
 }
+/* the slide is absolutely positioned, so padding on .hero would not move it —
+   inset it from the top instead to clear the fixed header */
 .hero-slide {
   position: absolute;
-  inset: 0;
+  inset: var(--hdr-h) 0 0 0;
   opacity: 0;
   transition: opacity 0.8s ease;
   pointer-events: none;
@@ -1123,15 +1134,265 @@ ul { list-style: none; }
   .section { padding: 76px 0; }
 }
 
+/* ============================================================
+   PHONES (≤560px)
+   A phone screen is ~1/5 of the desktop canvas, so the desktop
+   card sizes turn into an endless scroll. Everything below is
+   re-tuned for density: two-up grids instead of stacked full
+   width cards, news as compact rows, smaller type scale and a
+   much tighter vertical rhythm.
+   ============================================================ */
 @media (max-width: 560px) {
-  .products-grid, .team-grid, .news-grid, .adv-grid, .cert-grid, .cat-grid { grid-template-columns: 1fr; }
-  .oem-row { grid-template-columns: repeat(2, 1fr); }
-  .form-row { grid-template-columns: 1fr; }
-  .related-row { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+
+  /* ---- vertical rhythm & shared type scale ---- */
+  .section { padding: 54px 0; }
+  .section-head { margin-bottom: 26px; }
+  .section-title { font-size: 25px; letter-spacing: -0.3px; }
+  .section-tag { font-size: 10.5px; letter-spacing: 2.5px; margin-bottom: 10px; gap: 8px; }
+  .section-tag::before { width: 20px; }
+  .section-sub { font-size: 14px; margin-top: 10px; }
+  .center-cta { margin-top: 26px; }
+  .btn { padding: 12px 20px; font-size: 13px; gap: 8px; }
+
+  /* ---- header: shorter bar buys back a chunk of the first screen ---- */
+  .site-header { padding: 12px 0; }
+  .site-header.scrolled { padding: 9px 0; }
+  .logo { font-size: 19px; gap: 9px; letter-spacing: 1.5px; }
+  .logo .drop { width: 27px; height: 27px; }
+  .logo .kr-sub { font-size: 8.5px; letter-spacing: 2.5px; }
+  .header-right { gap: 8px; }
+  .lang-switch button { padding: 6px 9px; font-size: 11px; letter-spacing: 0.5px; }
+  .burger { width: 34px; height: 34px; }
+  /* the header-bar CTA is hidden on mobile, so surface it in the menu */
+  .nav-cta { display: inline-flex; margin-top: 18px; padding: 14px 30px; font-size: 15px; }
+
+  /* ---- hero: copy in the upper half, product photo across the bottom ---- */
+  :root { --hdr-h: 67px; }
+  /* banner-style hero: the photo fills the whole block edge to edge and the
+     copy sits on top of it, small, over the light left side of the shot */
+  /* a wide, shallow banner keeps the crop gentle, which leaves the light
+     left third of the shot free for the copy to sit on */
+  .hero { height: 72vw; min-height: 275px; }
+  .hero-slide img.hero-bg {
+    top: 0; bottom: 0; height: 100%;
+    object-fit: cover;
+    object-position: 68% center;
+  }
+  .hero-slide::after {
+    background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.82) 38%, rgba(255,255,255,0.25) 66%, rgba(255,255,255,0) 88%);
+  }
+  .hero-content {
+    justify-content: center;
+    padding: 0 4% 20px 0;   /* keeps the buttons clear of the slider dots */
+    gap: 8px;
+    max-width: 100%;
+  }
+  .hero-kr { font-size: 9.5px; letter-spacing: 3px; }
+  /* the text keeps to the clear side; the buttons are opaque so they may
+     run wider and sit over the photo */
+  .hero-title { font-size: 19px; line-height: 1.15; letter-spacing: -0.3px; max-width: 56%; }
+  .hero-sub {
+    font-size: 11.5px; max-width: 52%; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .hero-actions { margin-top: 3px; }
+  .hero-actions .btn { padding: 10px 14px; font-size: 11.5px; gap: 6px; }
+  /* the outline button now sits over the photo, so give it a solid fill */
+  .hero-actions .btn-ghost { background: rgba(255,255,255,0.94); border-color: rgba(28,29,33,0.14); }
+  .hero-nav { bottom: 7px; gap: 7px; }
+  .hero-dot { width: 24px; height: 3px; }
   .hero-arrows { display: none; }
   .scroll-hint { display: none; }
-  .lang-switch button { padding: 7px 10px; font-size: 11.5px; }
+
+  /* ---- stats ---- */
+  .stats-grid { gap: 22px 12px; padding: 34px 0; }
+  .stat-num { font-size: 30px; }
+  .stat-label { font-size: 12px; margin-top: 4px; }
+
+  /* ---- products: two-up cards instead of full-width blocks ---- */
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-card { border-radius: 14px; }
+  .product-info { padding: 10px 11px 12px; }
+  .product-name { font-size: 13px; line-height: 1.3; }
+  .product-visc { font-size: 12px; margin-top: 1px; }
+  .product-meta { font-size: 10.5px; margin-top: 5px; line-height: 1.4; }
+  .product-open { display: none; }         /* the whole card is tappable */
+  .product-type-badge { top: 8px; left: 8px; font-size: 9px; padding: 3px 8px; letter-spacing: 0.5px; }
+
+  /* ---- news: horizontal rows, the standard mobile list pattern ---- */
+  .news-grid { grid-template-columns: 1fr; gap: 12px; }
+  .news-card { flex-direction: row; border-radius: 14px; }
+  .news-thumb { width: 118px; flex: none; aspect-ratio: 1; }
+  .news-kind { top: 6px; left: 6px; font-size: 8.5px; padding: 3px 7px; letter-spacing: 0.5px; }
+  .play-badge span { width: 34px; height: 34px; font-size: 12px; border-width: 1px; }
+  .news-body { padding: 11px 13px; gap: 5px; }
+  .news-date { font-size: 10.5px; letter-spacing: 0.5px; }
+  .news-title {
+    font-size: 14px; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .news-excerpt {
+    font-size: 12px; line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .news-more { display: none; }
+
+  /* ---- team: two-up ---- */
+  .team-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .team-card { border-radius: 14px; }
+  .team-photo { aspect-ratio: 1; }
+  .team-info { padding: 10px 12px 13px; }
+  .team-info::before { left: 12px; width: 30px; height: 2.5px; }
+  .team-name { font-size: 13px; margin-top: 5px; }
+  .team-role { font-size: 11px; }
+  .team-kr { font-size: 10px; margin-top: 3px; letter-spacing: 0.5px; }
+
+  /* ---- about preview ---- */
+  .about-grid { gap: 26px; }
+  .about-media .frame { inset: 10px; }
+  .about-media .badge-year { bottom: 14px; left: 14px; padding: 9px 15px; font-size: 15px; border-radius: 11px; }
+  .about-media .badge-year small { font-size: 9px; }
+  .about-copy p { font-size: 14px; margin-bottom: 12px; }
+  .about-points { gap: 10px; margin: 18px 0 22px; }
+  .about-points li { font-size: 13.5px; gap: 10px; }
+  .about-points .tick { width: 20px; height: 20px; font-size: 10px; }
+
+  /* ---- partner CTA band ---- */
+  .partner-band { padding: 32px 22px; border-radius: 18px; }
+  .partner-band h3 { font-size: 22px; }
+  .partner-band p { font-size: 13.5px; margin-top: 8px; }
+  .partner-band::before { width: 180px; height: 180px; border-width: 26px; right: -60px; top: -60px; }
+
+  /* ---- inner-page hero ---- */
+  .page-hero { padding: 104px 0 40px; }
+  .page-hero .crumbs { font-size: 11.5px; margin-bottom: 10px; }
+  .page-hero h1 { font-size: 30px; letter-spacing: -0.5px; }
+  .page-hero p.lead { font-size: 14px; margin-top: 10px; }
+  /* the oversized Korean watermark lands on top of the lead copy once the
+     column is this narrow — it is decorative, so drop it on phones */
+  .page-hero .kr-big { display: none; }
+
+  /* ---- mission / vision ---- */
+  .mv-card { padding: 24px 20px; }
+  .mv-card .mv-icon { width: 44px; height: 44px; font-size: 20px; border-radius: 13px; margin-bottom: 14px; }
+  .mv-card h3 { font-size: 19px; }
+  .mv-card .kr-label { font-size: 11px; letter-spacing: 2px; margin-bottom: 10px; }
+  .mv-card p { font-size: 13.5px; }
+
+  /* ---- category cards: two-up ---- */
+  .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cat-card { padding: 18px 15px; border-radius: 14px; }
+  .cat-card .cat-num { font-size: 28px; -webkit-text-stroke-width: 1.2px; }
+  .cat-card h4 { font-size: 14px; margin: 10px 0 5px; }
+  .cat-card p { font-size: 11.5px; line-height: 1.45; }
+
+  /* ---- catalogue filters: pills scroll sideways instead of stacking ---- */
+  .filters { flex-direction: column; gap: 14px; padding: 14px 0 14px 14px; border-radius: 14px; margin-bottom: 22px; }
+  .filter-group { gap: 7px; }
+  .filter-label { font-size: 10px; letter-spacing: 2px; }
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 1px 14px 2px 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    /* fade the right edge so it reads as "there is more, swipe" */
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent 100%);
+            mask-image: linear-gradient(90deg, #000 86%, transparent 100%);
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+  .pill { flex: none; padding: 6px 13px; font-size: 12px; }
+  .filter-count { margin-left: 0; align-self: flex-start; padding-right: 14px; font-size: 12px; }
+
+  /* ---- partnership ---- */
+  .adv-grid { gap: 12px; }
+  .adv-card { padding: 20px 18px; border-radius: 14px; }
+  .adv-icon { width: 42px; height: 42px; font-size: 19px; border-radius: 13px; margin-bottom: 12px; }
+  .adv-card h4 { font-size: 15.5px; margin-bottom: 6px; }
+  .adv-card p { font-size: 13px; }
+  .pf-info h3 { font-size: 22px; margin-bottom: 12px; }
+  .pf-info p { font-size: 14px; margin-bottom: 18px; }
+  .pf-contact { gap: 11px; }
+  .pf-contact li { font-size: 13.5px; gap: 11px; }
+  .pf-contact .ico { width: 34px; height: 34px; border-radius: 10px; font-size: 13px; }
+  .partner-form { padding: 20px 17px; border-radius: 16px; gap: 13px; }
+  .form-row { grid-template-columns: 1fr; gap: 13px; }
+  .field label { font-size: 10.5px; letter-spacing: 1px; margin-bottom: 5px; }
+  /* 16px keeps iOS Safari from zooming in when a field is focused */
+  .field input, .field select, .field textarea { padding: 11px 13px; font-size: 16px; border-radius: 10px; }
+  .field textarea { min-height: 88px; }
+
+  /* ---- certifications ---- */
+  .cert-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cert-card { padding: 20px 12px; border-radius: 14px; }
+  .cert-card img { width: 64px; margin-bottom: 12px; }
+  .cert-card h4 { font-size: 13.5px; }
+  .cert-card p { font-size: 11.5px; margin-top: 5px; line-height: 1.45; }
+  .oem-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .oem-badge { padding: 15px 10px; border-radius: 12px; }
+  .oem-badge .oem-name { font-size: 13.5px; letter-spacing: 0.5px; }
+  .oem-badge .oem-spec { font-size: 11px; margin-top: 3px; }
+  .spec-list { gap: 9px; }
+  .spec-item { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; border-radius: 12px; }
+  .spec-item .sname { font-size: 14px; }
+  .spec-item .sdesc { margin-left: 0; font-size: 12.5px; }
+  .spec-item .stag { font-size: 10px; padding: 4px 10px; }
+
+  /* ---- modals go full-screen ---- */
+  /* stretch instead of centring so the sheet really fills the screen —
+     height:100% + max-height:100vh leaves gaps when the two disagree */
+  .modal-overlay { padding: 0; place-items: stretch; }
+  .modal { width: 100%; max-height: none; border-radius: 0; }
+  .modal-close { top: 12px; width: 36px; height: 36px; font-size: 15px; margin-left: calc(100% - 50px); }
+  .modal-product { padding: 0 16px 28px; gap: 20px; }
+  .gallery-thumbs { grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .gallery-arrow { width: 34px; height: 34px; font-size: 13px; }
+  .pd-type { font-size: 11px; letter-spacing: 2px; }
+  .pd-name { font-size: 22px; }
+  .pd-visc { font-size: 16px; }
+  .pd-desc { font-size: 13.5px; margin: 12px 0 16px; }
+  .liter-chip { padding: 6px 12px; font-size: 12.5px; border-radius: 8px; }
+  .spec-table { font-size: 13px; }
+  .spec-table td { padding: 9px 3px; }
+  .pd-section-label { font-size: 10.5px; margin: 18px 0 9px; }
+  .modal-related { padding: 4px 16px 30px; }
+  .modal-related h4 { font-size: 16px; margin-bottom: 12px; }
+  .related-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .related-item .ri-body { padding: 8px 10px 11px; }
+  .related-item .ri-name { font-size: 12px; }
+  .related-item .ri-visc { font-size: 11px; }
+  .modal-news { padding: 0 16px 32px; }
+  .modal-news .mn-hero { margin-bottom: 18px; border-radius: 14px; }
+  .modal-news h2 { font-size: 21px; margin: 8px 0 14px; }
+  .modal-news .mn-body p { font-size: 14px; margin-bottom: 12px; }
+
+  /* ---- footer: link columns side by side ---- */
+  .site-footer { padding: 44px 0 0; margin-top: 40px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 16px; padding-bottom: 30px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-grid > .footer-col:last-child { grid-column: 1 / -1; }
+  .footer-brand p { font-size: 13px; margin-top: 10px; }
+  .footer-col h5 { font-size: 11px; letter-spacing: 2px; margin-bottom: 11px; }
+  .footer-col ul { gap: 8px; }
+  .footer-col a { font-size: 13px; }
+  .footer-col .addr { font-size: 12.5px; line-height: 1.7; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 0; font-size: 11.5px; }
+  .footer-kr { font-size: 92px; bottom: 20px; }
+
+  /* ---- misc ---- */
+  .marquee { padding: 13px 0; }
+  .marquee-track { gap: 32px; }
+  .marquee-track span { font-size: 13px; letter-spacing: 2px; gap: 32px; }
+  .video-card { border-radius: 16px; aspect-ratio: 16/10; }
+}
+
+/* ---- very small phones (iPhone SE and friends) ---- */
+@media (max-width: 380px) {
+  .products-grid, .team-grid, .cat-grid, .cert-grid { gap: 10px; }
+  .hero-actions .btn { padding: 11px 12px; font-size: 11.5px; }
+  .hero-sub { font-size: 13.5px; }
+  .news-thumb { width: 104px; }
+  .section-title { font-size: 23px; }
 }
 
 /* ---------- accessibility: respect reduced-motion ---------- */
