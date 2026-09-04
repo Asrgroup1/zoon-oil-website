@@ -493,21 +493,6 @@ function openNewsModal(id) {
   setModalTitle(seoTitle ? `${seoTitle} — ZOON` : `${tf(n.title)} — ZOON`);
 }
 
-/* ---------- team grid (home + about) ---------- */
-function renderTeam(containerId) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  el.innerHTML = TEAM.map((m, i) => `
-    <article class="team-card reveal d${i}">
-      <div class="team-photo"><img src="${m.photo}" alt="${tf(m.name)}" loading="lazy"></div>
-      <div class="team-info">
-        <div class="team-name">${tf(m.name)}</div>
-        <div class="team-role">${tf(m.role)}</div>
-        <div class="team-kr">${m.kr}</div>
-      </div>
-    </article>`).join("");
-}
-
 /* ---------- global click delegation ---------- */
 document.addEventListener("click", e => {
   const prod = e.target.closest("[data-product]");

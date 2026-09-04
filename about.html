@@ -120,18 +120,6 @@
     </div>
   </section>
 
-  <!-- team -->
-  <section class="section" style="padding-top:40px">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-tag"><span data-i18n="team.tag"></span> <span class="kr" data-i18n="team.krTag"></span></span>
-        <h2 class="section-title" data-i18n="team.title"></h2>
-        <p class="section-sub" data-i18n="team.sub"></p>
-      </div>
-      <div class="team-grid" id="teamGrid"></div>
-    </div>
-  </section>
-
   <!-- partner CTA -->
   <section class="section" style="padding-top:30px">
     <div class="container">
@@ -154,7 +142,7 @@
   <script src="assets/js/supabase-client.js"></script>
   <script src="assets/js/main.js"></script>
   <script>
-    document.addEventListener("zoon:lang", () => { renderTeam("teamGrid"); observeReveals(); });
+    document.addEventListener("zoon:lang", () => { observeReveals(); });
   </script>
 </body>
 </html>

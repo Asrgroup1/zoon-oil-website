@@ -65,7 +65,6 @@ function renderHome() {
     newsWrap.innerHTML = latest.map((n, i) => newsCardHTML(n, `d${i}`)).join("");
   }
 
-  renderTeam("teamGrid");
   observeReveals();
 }
 
