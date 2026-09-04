@@ -1187,16 +1187,16 @@ ul { list-style: none; }
     gap: 8px;
     max-width: 100%;
   }
-  .hero-kr { font-size: 9.5px; letter-spacing: 3px; }
+  .hero-kr { font-size: 8px; letter-spacing: 2.5px; }
   /* the text keeps to the clear side; the buttons are opaque so they may
      run wider and sit over the photo */
-  .hero-title { font-size: 19px; line-height: 1.15; letter-spacing: -0.3px; max-width: 56%; }
+  .hero-title { font-size: 15px; line-height: 1.2; letter-spacing: -0.2px; max-width: 56%; }
   .hero-sub {
-    font-size: 11.5px; max-width: 52%; line-height: 1.4;
+    font-size: 9.5px; max-width: 50%; line-height: 1.4;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .hero-actions { margin-top: 3px; }
-  .hero-actions .btn { padding: 10px 14px; font-size: 11.5px; gap: 6px; }
+  .hero-actions { margin-top: 2px; gap: 8px; }
+  .hero-actions .btn { padding: 7px 11px; font-size: 9.5px; gap: 5px; }
   /* the outline button now sits over the photo, so give it a solid fill */
   .hero-actions .btn-ghost { background: rgba(255,255,255,0.94); border-color: rgba(28,29,33,0.14); }
   .hero-nav { bottom: 7px; gap: 7px; }
