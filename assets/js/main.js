@@ -5,15 +5,6 @@
    ============================================================ */
 
 /* ---------- header & footer templates ---------- */
-const DROP_SVG = `
-<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="lgDrop" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FF5A60"/><stop offset="1" stop-color="#B01E24"/>
-  </linearGradient></defs>
-  <path d="M20 3 C 13 14 9 20 9 26 a11 11 0 0 0 22 0 C 31 20 27 14 20 3 Z" fill="url(#lgDrop)"/>
-  <path d="M15 26 a5 5 0 0 0 5 5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-</svg>`;
-
 function buildHeader() {
   const page = document.body.dataset.page || "";
   const nav = [
@@ -27,8 +18,7 @@ function buildHeader() {
   return `
   <div class="container header-inner">
     <a class="logo" href="index.html">
-      <span class="drop">${DROP_SVG}</span>
-      <span>ZOON<span class="kr-sub">존 모터 오일</span></span>
+      <img src="assets/img/logo.png" alt="ZOON — Made in Korea">
     </a>
     <nav class="main-nav" id="mainNav">
       ${nav.map(([href, key, id]) =>
@@ -56,8 +46,7 @@ function buildFooter() {
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="index.html">
-          <span class="drop">${DROP_SVG}</span>
-          <span>ZOON<span class="kr-sub">존 모터 오일</span></span>
+          <img src="assets/img/logo.png" alt="ZOON — Made in Korea">
         </a>
         <p data-i18n="footer.tagline"></p>
       </div>

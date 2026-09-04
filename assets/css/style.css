@@ -132,17 +132,8 @@ ul { list-style: none; }
   gap: 24px;
 }
 
-.logo {
-  display: flex; align-items: center; gap: 12px;
-  font-weight: 800; font-size: 24px; letter-spacing: 2px;
-  color: var(--ink);
-}
-.logo .drop {
-  width: 34px; height: 34px;
-  display: grid; place-items: center;
-}
-.logo .drop svg { width: 100%; height: 100%; }
-.logo .kr-sub { font-size: 10px; letter-spacing: 4px; color: var(--red); display: block; line-height: 1; margin-top: 3px; font-weight: 500; }
+.logo { display: flex; align-items: center; }
+.logo img { height: 34px; width: auto; display: block; }
 
 .main-nav { display: flex; gap: 6px; }
 .main-nav a {
@@ -1027,7 +1018,6 @@ ul { list-style: none; }
   position: relative;
   overflow: hidden;
 }
-.site-footer .logo { color: #fff; }
 .footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
@@ -1157,9 +1147,7 @@ ul { list-style: none; }
   /* ---- header: shorter bar buys back a chunk of the first screen ---- */
   .site-header { padding: 12px 0; }
   .site-header.scrolled { padding: 9px 0; }
-  .logo { font-size: 19px; gap: 9px; letter-spacing: 1.5px; }
-  .logo .drop { width: 27px; height: 27px; }
-  .logo .kr-sub { font-size: 8.5px; letter-spacing: 2.5px; }
+  .logo img { height: 26px; }
   .header-right { gap: 8px; }
   .lang-switch button { padding: 6px 9px; font-size: 11px; letter-spacing: 0.5px; }
   .burger { width: 34px; height: 34px; }
