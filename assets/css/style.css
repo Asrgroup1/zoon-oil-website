@@ -1195,10 +1195,11 @@ ul { list-style: none; }
     font-size: 9.5px; max-width: 50%; line-height: 1.4;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  /* keep the two pills in one row, never stacked, and let them shrink
-     to fit rather than push wider than the banner */
-  .hero-actions { margin-top: 2px; gap: 6px; flex-wrap: nowrap; }
-  .hero-actions .btn { flex: 0 1 auto; min-width: 0; padding: 6px 9px; font-size: 8px; gap: 4px; white-space: nowrap; }
+  /* stacked, white on top / red on bottom — markup always puts the gold
+     button first, so column-reverse flips the visual order without
+     touching the HTML */
+  .hero-actions { flex-direction: column-reverse; align-items: flex-start; margin-top: 2px; gap: 6px; }
+  .hero-actions .btn { padding: 7px 12px; font-size: 9px; gap: 4px; white-space: nowrap; }
   /* the outline button now sits over the photo, so give it a solid fill */
   .hero-actions .btn-ghost { background: rgba(255,255,255,0.94); border-color: rgba(28,29,33,0.14); }
   .hero-nav { bottom: 7px; gap: 7px; }
