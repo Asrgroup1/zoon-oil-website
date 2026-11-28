@@ -1,3 +1,22 @@
+const productDetailSlugs = {
+  "product-1786181739130": "zoon-hlp-r-o-46",
+  "product-1786181340087": "zoon-dx-cf-4-20w-50",
+  "product-1786178288823": "zoon-dx-cf-4-15w-40",
+  "product-1786177858298": "zoon-dl-ci-4-15w-40",
+  "product-1786175113295": "zoon-dl-ci-4-10w-40",
+  "product-1786105646603": "zoon-gs-sl-5w-30",
+  "x9000-0w20": "zoon-mg-sq-0w-20",
+  "x9000-5w30": "zoon-mg-sq-5w-30",
+  "x7000-5w40": "zoon-mg-sq-5w-40",
+  "x7000-10w40": "zoon-fx-sl-10w-40",
+  "truckd-15w40": "zoon-mg-sq-10w-40",
+  "atf-z6": "zoon-vi-atf-dexron-vi",
+  "product-1786107323470": "zoon-zx-sp-5w-40",
+  "product-1786107169142": "zoon-mx-sp-10w-40",
+  "product-1786106996862": "zoon-hb-sp-0w-20",
+  "product-1786106870071": "zoon-jx-sl-5w-40",
+  "product-1786105872060": "zoon-gx-sp-5w-30"
+};
 /* ============================================================
    ZOON — shared runtime: header/footer injection, language,
    scroll animations, counters, product & news modals.
@@ -401,7 +420,7 @@ function openProductModal(id) {
       </table>
     </div>
   </div>
-  ${id === "product-1786107323470" ? `<p><a class="btn btn-primary" href="/zoon-zx-sp-5w-40${({ko:"-ko.html",ru:"-ru.html"})[getLang()] || ""}">${({en:"View details",ko:"자세히 보기",ru:"Подробнее"})[getLang()]}</a></p>` : ""}
+  ${productDetailSlugs[id] ? `<p><a class="btn btn-primary" href="/${productDetailSlugs[id]}${({ko:"-ko.html",ru:"-ru.html"})[getLang()] || ".html"}">${({en:"View details",ko:"자세히 보기",ru:"Подробнее"})[getLang()]}</a></p>` : ""}
   <div class="modal-related">
     <h4>${t("cat.related")}</h4>
     <div class="related-row">
