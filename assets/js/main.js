@@ -379,13 +379,13 @@ function openProductModal(id) {
     <div class="gallery">
       <div class="gallery-main">
         <div class="gallery-track" id="galTrack">
-          ${p.images.map(src => `<img src="${src}" alt="${p.name}">`).join("")}
+          ${p.images.map((src,i) => `<img src="${src}" ${i===2 ? 'style="object-fit:contain;padding:5%;background:white"' : ""} alt="${p.name}">`).join("")}
         </div>
         <button class="gallery-arrow prev" id="galPrev">‹</button>
         <button class="gallery-arrow next" id="galNext">›</button>
       </div>
       <div class="gallery-thumbs" id="galThumbs">
-        ${p.images.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" data-i="${i}" alt="">`).join("")}
+        ${p.images.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" data-i="${i}" ${i===2 ? 'style="object-fit:contain;width:100%;height:auto;padding:8%;background:white"' : ""} alt="">`).join("")}
       </div>
     </div>
     <div class="pd-info">
@@ -401,7 +401,7 @@ function openProductModal(id) {
       </table>
     </div>
   </div>
-  ${id === "product-1786107323470" ? '<p><a class="btn btn-primary" href="/zoon-zx-sp-5w-40">Batafsil →</a></p>' : ""}
+  ${id === "product-1786107323470" ? `<p><a class="btn btn-primary" href="/zoon-zx-sp-5w-40${({ko:"-ko.html",ru:"-ru.html"})[getLang()] || ""}">${({en:"View details",ko:"자세히 보기",ru:"Подробнее"})[getLang()]}</a></p>` : ""}
   <div class="modal-related">
     <h4>${t("cat.related")}</h4>
     <div class="related-row">
