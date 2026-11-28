@@ -401,6 +401,7 @@ function openProductModal(id) {
       </table>
     </div>
   </div>
+  ${id === "product-1786107323470" ? '<p><a class="btn btn-primary" href="/zoon-zx-sp-5w-40">Batafsil →</a></p>' : ""}
   <div class="modal-related">
     <h4>${t("cat.related")}</h4>
     <div class="related-row">
