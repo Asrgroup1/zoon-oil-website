@@ -128,6 +128,7 @@ const I18N = {
     "cat.moto": "Motorcycle",
     "cat.found": "products found",
     "cat.specs": "Specifications",
+    "cat.labelMarking": "Label marking",
     "cat.available": "Available Sizes",
     "cat.related": "Other Products",
 
@@ -299,6 +300,7 @@ const I18N = {
     "cat.moto": "모터사이클",
     "cat.found": "개 제품",
     "cat.specs": "규격",
+    "cat.labelMarking": "라벨 표기",
     "cat.available": "용량",
     "cat.related": "다른 제품",
 
@@ -467,6 +469,7 @@ const I18N = {
     "cat.moto": "Мотоцикл",
     "cat.found": "продуктов найдено",
     "cat.specs": "Характеристики",
+    "cat.labelMarking": "Маркировка на этикетке",
     "cat.available": "Доступные объёмы",
     "cat.related": "Другие продукты",
 

@@ -15,7 +15,8 @@ const productDetailSlugs = {
   "product-1786107169142": "zoon-mx-sp-10w-40",
   "product-1786106996862": "zoon-hb-sp-0w-20",
   "product-1786106870071": "zoon-jx-sl-5w-40",
-  "product-1786105872060": "zoon-gx-sp-5w-30"
+  "product-1786105872060": "zoon-gx-sp-5w-30",
+  ...Object.fromEntries(LABEL_CATALOGUE_PRODUCTS.map(product => [product.id, product.id]))
 };
 /* ============================================================
    ZOON — shared runtime: header/footer injection, language,
@@ -131,7 +132,11 @@ function applyContent(c) {
   if (!c) return;
   window.SITE_CONTENT = c;
 
-  if (Array.isArray(c.products) && c.products.length) { PRODUCTS.length = 0; PRODUCTS.push(...c.products); }
+  if (Array.isArray(c.products) && c.products.length) {
+    const liveIds = new Set(c.products.map(product => product.id));
+    const bundledProducts = LABEL_CATALOGUE_PRODUCTS.filter(product => !liveIds.has(product.id));
+    PRODUCTS.splice(0, PRODUCTS.length, ...c.products, ...bundledProducts);
+  }
   if (Array.isArray(c.news)) { NEWS.length = 0; NEWS.push(...c.news); }
   if (Array.isArray(c.team) && c.team.length) { TEAM.length = 0; TEAM.push(...c.team); }
 
@@ -376,7 +381,7 @@ function productCardHTML(p, { badge = true } = {}) {
   return `
   <article class="product-card reveal" data-product="${p.id}">
     <div class="product-thumb">
-      ${badge ? `<span class="product-type-badge">${t(OIL_TYPE_KEY[p.oilType])}</span>` : ""}
+      ${badge && OIL_TYPE_KEY[p.oilType] ? `<span class="product-type-badge">${t(OIL_TYPE_KEY[p.oilType])}</span>` : ""}
       <img src="${p.images[0]}" alt="${p.name} ${p.visc}" loading="lazy">
     </div>
     <div class="product-info">
@@ -392,6 +397,7 @@ function openProductModal(id) {
   const p = PRODUCTS.find(x => x.id === id);
   if (!p) return;
   const related = PRODUCTS.filter(x => x.id !== id).slice(0, 4);
+  const productTypes = [OIL_TYPE_KEY[p.oilType], ...p.carType.map(c => CAR_TYPE_KEY[c])].filter(Boolean);
 
   const html = `
   <div class="modal-product">
@@ -400,15 +406,14 @@ function openProductModal(id) {
         <div class="gallery-track" id="galTrack">
           ${p.images.map((src,i) => `<img src="${src}" ${i===2 ? 'style="object-fit:contain;padding:5%;background:white"' : ""} alt="${p.name}">`).join("")}
         </div>
-        <button class="gallery-arrow prev" id="galPrev">‹</button>
-        <button class="gallery-arrow next" id="galNext">›</button>
+        ${p.images.length > 1 ? '<button class="gallery-arrow prev" id="galPrev">‹</button><button class="gallery-arrow next" id="galNext">›</button>' : ""}
       </div>
       <div class="gallery-thumbs" id="galThumbs">
         ${p.images.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" data-i="${i}" ${i===2 ? 'style="object-fit:contain;width:100%;height:auto;padding:8%;background:white"' : ""} alt="">`).join("")}
       </div>
     </div>
     <div class="pd-info">
-      <div class="pd-type">${t(OIL_TYPE_KEY[p.oilType])} · ${p.carType.map(c => t(CAR_TYPE_KEY[c])).join(" · ")}</div>
+      <div class="pd-type">${productTypes.map(t).join(" · ")}</div>
       <h3 class="pd-name">${p.name}</h3>
       <div class="pd-visc">${p.visc}</div>
       <p class="pd-desc">${tf(p.desc)}</p>
@@ -416,7 +421,7 @@ function openProductModal(id) {
       <div class="pd-liters">${p.liters.map(l => `<span class="liter-chip">${l}</span>`).join("")}</div>
       <div class="pd-section-label">${t("cat.specs")}</div>
       <table class="spec-table">
-        ${p.specs.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}
+        ${p.specs.map(([k, v]) => `<tr><td>${t(k)}</td><td>${v}</td></tr>`).join("")}
       </table>
     </div>
   </div>
@@ -448,8 +453,8 @@ function openProductModal(id) {
     track.style.transform = `translateX(-${idx * 100}%)`;
     thumbs.forEach((th, n) => th.classList.toggle("active", n === idx));
   }
-  overlay.querySelector("#galPrev").addEventListener("click", () => go(idx - 1));
-  overlay.querySelector("#galNext").addEventListener("click", () => go(idx + 1));
+  overlay.querySelector("#galPrev")?.addEventListener("click", () => go(idx - 1));
+  overlay.querySelector("#galNext")?.addEventListener("click", () => go(idx + 1));
   thumbs.forEach(th => th.addEventListener("click", () => go(+th.dataset.i)));
 
   // related products open their own modal

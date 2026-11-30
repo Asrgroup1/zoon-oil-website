@@ -1,0 +1,36 @@
+.pack-page .pack-thumb {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 4px;
+  height: auto;
+  color: var(--text);
+  padding: 5px 6px;
+}
+
+.pack-page .pack-thumb img {
+  height: clamp(65px, 11vw, 120px);
+}
+
+.pack-page .pack-thumb span,
+.pack-page .pack-note,
+.pack-page figcaption {
+  color: var(--text-dim);
+  font-size: .83rem;
+}
+
+.pack-page figcaption {
+  margin-top: 8px;
+  text-align: center;
+}
+
+@media (min-width: 861px) and (max-width: 1120px) {
+  .pack-page .header-inner { gap: 12px; }
+  .pack-page .main-nav { gap: 0; }
+  .pack-page .main-nav a { padding-inline: 9px; }
+  .pack-page .header-cta { display: none; }
+}
+
+@media (max-width: 860px) {
+  .pack-page .main-nav:not(.open) { visibility: hidden; }
+  .pack-page .main-nav { overflow-y: auto; }
+}

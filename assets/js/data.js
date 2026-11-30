@@ -347,3 +347,127 @@ const CAR_TYPE_KEY = {
   commercial: "cat.commercial",
   moto: "cat.moto"
 };
+
+const LABEL_CATALOGUE_PRODUCTS = [
+  {
+    id: "zoon-px-sp-0w-20",
+    name: "ZOON PX SP",
+    visc: "0W-20",
+    oilType: "fullsyn",
+    carType: ["passenger"],
+    liters: ["4 L"],
+    images: ["/assets/img/packs/px-sp-0w-20-4l.webp"],
+    hero: "/assets/img/packs/px-sp-0w-20-4l.webp",
+    desc: {"en":"Fully synthetic engine oil for gasoline and T-GDI engines.","ko":"가솔린 및 T-GDI 엔진용 완전 합성 엔진오일입니다.","ru":"Полностью синтетическое моторное масло для бензиновых двигателей и T-GDI."},
+    specs: [["cat.labelMarking","API SP/CF"]]
+  },
+  {
+    id: "zoon-moto-4t-sl-10w-40",
+    name: "ZOON MOTO 4T",
+    visc: "10W-40",
+    oilType: null,
+    carType: ["moto"],
+    liters: ["1 L"],
+    images: ["/assets/img/packs/moto-4t-sl-10w-40-1l.webp"],
+    hero: "/assets/img/packs/moto-4t-sl-10w-40-1l.webp",
+    desc: {"en":"Four-stroke motorcycle engine oil with API SL and MA2 markings on the label.","ko":"라벨에 API SL 및 MA2가 표시된 4행정 오토바이 엔진오일입니다.","ru":"Моторное масло для четырёхтактных мотоциклов. На этикетке указаны API SL и MA2."},
+    specs: [["cat.labelMarking","API SL / MA2"]]
+  },
+  {
+    id: "zoon-df-dctf-premium",
+    name: "ZOON DF",
+    visc: "DCTF Premium",
+    oilType: "atf",
+    carType: ["passenger"],
+    liters: ["4 L"],
+    images: ["/assets/img/packs/df-dctf-premium-4l.webp"],
+    hero: "/assets/img/packs/df-dctf-premium-4l.webp",
+    desc: {"en":"Fully synthetic dual-clutch transmission fluid.","ko":"듀얼 클러치 변속기용 완전 합성 오일입니다.","ru":"Полностью синтетическая жидкость для коробок передач с двойным сцеплением."},
+    specs: [["cat.labelMarking","DCTF Premium"]]
+  },
+  {
+    id: "zoon-cv-cvtf-premium",
+    name: "ZOON CV",
+    visc: "CVTF Premium",
+    oilType: "atf",
+    carType: ["passenger"],
+    liters: ["4 L"],
+    images: ["/assets/img/packs/cv-cvtf-premium-4l.webp"],
+    hero: "/assets/img/packs/cv-cvtf-premium-4l.webp",
+    desc: {"en":"Fully synthetic continuously variable transmission fluid.","ko":"무단 변속기용 완전 합성 오일입니다.","ru":"Полностью синтетическая жидкость для бесступенчатых коробок передач."},
+    specs: [["cat.labelMarking","CVTF Premium"]]
+  },
+  {
+    id: "zoon-atf-multi",
+    name: "ZOON ATF Multi",
+    visc: "",
+    oilType: "atf",
+    carType: ["passenger"],
+    liters: ["4 L"],
+    images: ["/assets/img/packs/atf-multi-4l.webp"],
+    hero: "/assets/img/packs/atf-multi-4l.webp",
+    desc: {"en":"Fully synthetic automatic transmission fluid.","ko":"자동 변속기용 완전 합성 오일입니다.","ru":"Полностью синтетическая жидкость для автоматических коробок передач."},
+    specs: [["cat.labelMarking","ATF Multi"]]
+  },
+  {
+    id: "zoon-iii-atf-dexron-iii",
+    name: "ZOON III",
+    visc: "ATF Dexron III",
+    oilType: "atf",
+    carType: ["passenger"],
+    liters: ["4 L"],
+    images: ["/assets/img/packs/iii-atf-dexron-iii-4l.webp"],
+    hero: "/assets/img/packs/iii-atf-dexron-iii-4l.webp",
+    desc: {"en":"Fully synthetic automatic transmission fluid labelled ATF Dexron III.","ko":"라벨에 ATF Dexron III가 표시된 완전 합성 자동 변속기 오일입니다.","ru":"Полностью синтетическая жидкость для автоматических коробок передач с обозначением ATF Dexron III на этикетке."},
+    specs: [["cat.labelMarking","ATF Dexron III"]]
+  },
+  {
+    id: "zoon-ev-transmission-fluid",
+    name: "ZOON EV",
+    visc: "Transmission Fluid",
+    oilType: "atf",
+    carType: ["passenger"],
+    liters: ["4 L"],
+    images: ["/assets/img/packs/ev-transmission-fluid-4l.webp"],
+    hero: "/assets/img/packs/ev-transmission-fluid-4l.webp",
+    desc: {"en":"Fully synthetic transmission fluid for electric vehicles.","ko":"전기차 변속기용 완전 합성 오일입니다.","ru":"Полностью синтетическая трансмиссионная жидкость для электромобилей."},
+    specs: [["cat.labelMarking","EV Transmission Fluid"]]
+  },
+  {
+    id: "zoon-mt-gl-5-75w-90",
+    name: "ZOON MT GL-5",
+    visc: "75W-90",
+    oilType: "atf",
+    carType: ["passenger","commercial"],
+    liters: ["4 L"],
+    images: ["/assets/img/packs/mt-gl-5-75w-90-4l.webp"],
+    hero: "/assets/img/packs/mt-gl-5-75w-90-4l.webp",
+    desc: {"en":"Premium manual transmission oil labelled GL-5 75W-90.","ko":"라벨에 GL-5 75W-90이 표시된 수동 변속기 오일입니다.","ru":"Масло для механических коробок передач с маркировкой GL-5 75W-90."},
+    specs: [["cat.labelMarking","API GL-5"]]
+  },
+  {
+    id: "zoon-hp-gl-5-80w-90",
+    name: "ZOON HP GL-5",
+    visc: "80W-90",
+    oilType: "atf",
+    carType: ["passenger","commercial"],
+    liters: ["4 L"],
+    images: ["/assets/img/packs/hp-gl-5-80w-90-4l.webp"],
+    hero: "/assets/img/packs/hp-gl-5-80w-90-4l.webp",
+    desc: {"en":"Transmission oil labelled GL-5 80W-90.","ko":"라벨에 GL-5 80W-90이 표시된 변속기 오일입니다.","ru":"Трансмиссионное масло с маркировкой GL-5 80W-90."},
+    specs: [["cat.labelMarking","GL-5"]]
+  },
+  {
+    id: "zoon-hp-gl-5-85w-140",
+    name: "ZOON HP GL-5",
+    visc: "85W-140",
+    oilType: "atf",
+    carType: ["passenger","commercial"],
+    liters: ["4 L"],
+    images: ["/assets/img/packs/hp-gl-5-85w-140-4l.webp"],
+    hero: "/assets/img/packs/hp-gl-5-85w-140-4l.webp",
+    desc: {"en":"Transmission oil labelled GL-5 85W-140.","ko":"라벨에 GL-5 85W-140이 표시된 변속기 오일입니다.","ru":"Трансмиссионное масло с маркировкой GL-5 85W-140."},
+    specs: [["cat.labelMarking","GL-5"]]
+  }
+];
+PRODUCTS.push(...LABEL_CATALOGUE_PRODUCTS);
