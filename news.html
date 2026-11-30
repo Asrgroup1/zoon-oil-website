@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/spark-oil-guide.css">
   <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 3 C 13 14 9 20 9 26 a11 11 0 0 0 22 0 C 31 20 27 14 20 3 Z" fill="%23E0262D"/></svg>'>
 </head>
 <body data-page="news">
@@ -25,6 +26,12 @@
 
   <section class="section" style="padding-top:70px">
     <div class="container">
+      <a class="news-card spark-guide-card" id="sparkOilGuide" href="/chevrolet-spark-b12d2-engine-oil.html">
+        <div class="news-body">
+          <h2 class="news-title">Chevrolet Spark B12D2 engine oil guide</h2>
+          <p class="news-excerpt">A guide to oil choice, refill capacity and oil changes in Uzbekistan.</p>
+        </div>
+      </a>
       <div class="news-grid" id="newsGrid"></div>
     </div>
   </section>
@@ -37,7 +44,31 @@
   <script src="assets/js/supabase-client.js"></script>
   <script src="assets/js/main.js"></script>
   <script>
+    const sparkGuideCopy = {
+      "en": {
+        "title": "Chevrolet Spark B12D2 engine oil guide",
+        "summary": "A guide to oil choice, refill capacity and oil changes in Uzbekistan.",
+        "href": "/chevrolet-spark-b12d2-engine-oil.html"
+      },
+      "ru": {
+        "title": "Моторное масло для Chevrolet Spark B12D2",
+        "summary": "Какое масло выбрать, сколько заливать и когда менять в условиях Узбекистана.",
+        "href": "/maslo-chevrolet-spark-b12d2.html"
+      },
+      "ko": {
+        "title": "쉐보레 스파크 B12D2 엔진오일 선택 가이드",
+        "summary": "우즈베키스탄 주행 환경에 맞는 오일 선택, 주입량, 교환 주기를 알아보세요.",
+        "href": "/chevrolet-spark-b12d2-engine-oil-ko.html"
+      }
+    };
+
     function renderNewsPage() {
+      const guide = document.getElementById("sparkOilGuide");
+      const copy = sparkGuideCopy[getLang()] || sparkGuideCopy.en;
+      guide.href = copy.href;
+      guide.querySelector(".news-title").textContent = copy.title;
+      guide.querySelector(".news-excerpt").textContent = copy.summary;
+
       const grid = document.getElementById("newsGrid");
       const sorted = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
       grid.innerHTML = sorted.map((n, i) => newsCardHTML(n, `d${i % 3}`)).join("");
