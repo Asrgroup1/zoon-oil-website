@@ -13,11 +13,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/product-detail.css">
   <link rel="stylesheet" href="/assets/css/zx-product.css">
 
 <link rel="stylesheet" href="/assets/css/product-faq.css">
 </head>
-<body class="zx-page">
+<body class="product-page">
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="/" aria-label="Главная — ZOON">
@@ -39,7 +40,7 @@
           <a lang="ru" hreflang="ru" href="/zoon-zx-sp-5w-40-ru.html" aria-current="page">РУ</a>
         </nav>
         <a href="/partnership.html" class="btn btn-gold header-cta">Стать партнёром</a>
-        <button class="burger" id="zxMenuButton" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+        <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -120,21 +121,8 @@
       galleryThumbs.forEach(thumb => thumb.setAttribute("aria-pressed", String(thumb === button)));
     });
   });
-
-  const menuButton = document.getElementById("zxMenuButton");
-  const mainNav = document.getElementById("mainNav");
-  function setMenuOpen(open) {
-    mainNav.classList.toggle("open", open);
-    menuButton.classList.toggle("open", open);
-    menuButton.setAttribute("aria-expanded", String(open));
-  }
-  menuButton.addEventListener("click", () => setMenuOpen(menuButton.getAttribute("aria-expanded") === "false"));
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-      setMenuOpen(false);
-      menuButton.focus();
-    }
-  });
 </script>
+
+<script src="/assets/js/product-header.js"></script>
 </body>
 </html>
