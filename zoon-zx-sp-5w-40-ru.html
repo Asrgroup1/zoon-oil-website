@@ -14,6 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/zx-product.css">
+
+<link rel="stylesheet" href="/assets/css/product-faq.css">
 </head>
 <body class="zx-page">
   <header class="site-header">
@@ -80,20 +82,20 @@
     </section>
 <article id="tavsif"><h2>Как выбрать между ZX и JX</h2><p>У обоих масел вязкость SAE 5W-40. На ZX указан класс API SP, на JX — API SL. Если в руководстве требуется API SP, перед покупкой сверьте все требования с маркировкой ZX.</p><h2>Условия эксплуатации в Центральной Азии</h2><p>Казахстан, Кыргызстан, Таджикистан, Туркменистан и Узбекистан</p><p>Перед зимой сопоставьте ожидаемую минимальную температуру с таблицей вязкости в руководстве. Летняя жара сама по себе не определяет выбор масла. Пыльные дороги, короткие поездки и длительная работа на холостом ходу могут относиться к тяжёлым условиям. Перед дальней поездкой, движением на высокой скорости или с большой нагрузкой проверьте уровень масла по инструкции производителя.</p><h2>Совместимость с автомобилями</h2><p>Для Spark, Cobalt, Gentra, Lacetti, Nexia 3, Damas, Labo, Onix и Tracker учитывайте год, код двигателя и рынок поставки. Для Nissan, Volkswagen и Hyundai, включая Elantra, проверьте требования к конкретному двигателю и допускам. Совместимость с отдельными модификациями пока не подтверждена.</p></article>
 <nav class="zx-models" aria-label="Модели автомобилей">
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Spark">Spark</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Cobalt">Cobalt</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Gentra">Gentra</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Lacetti">Lacetti</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Nexia-3">Nexia 3</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Damas">Damas</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Labo">Labo</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Onix">Onix</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Tracker">Tracker</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Nissan">Nissan</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Volkswagen">Volkswagen</a>
-  <a class="chip" href="/zoon-zx-sp-5w-40-faq-ru.html#Hyundai">Hyundai</a>
+  <a class="chip" href="/faq-ru.html#Spark">Spark</a>
+  <a class="chip" href="/faq-ru.html#Cobalt">Cobalt</a>
+  <a class="chip" href="/faq-ru.html#Gentra">Gentra</a>
+  <a class="chip" href="/faq-ru.html#Lacetti">Lacetti</a>
+  <a class="chip" href="/faq-ru.html#Nexia-3">Nexia 3</a>
+  <a class="chip" href="/faq-ru.html#Damas">Damas</a>
+  <a class="chip" href="/faq-ru.html#Labo">Labo</a>
+  <a class="chip" href="/faq-ru.html#Onix">Onix</a>
+  <a class="chip" href="/faq-ru.html#Tracker">Tracker</a>
+  <a class="chip" href="/faq-ru.html#Nissan">Nissan</a>
+  <a class="chip" href="/faq-ru.html#Volkswagen">Volkswagen</a>
+  <a class="chip" href="/faq-ru.html#Hyundai">Hyundai</a>
 </nav>
-<p><a class="btn btn-gold" href="/zoon-zx-sp-5w-40-faq-ru.html">FAQ</a></p>
+<p class="product-faq-link"><a class="product-faq-button" href="/faq-ru.html#zoon-zx-sp-5w-40">FAQ</a></p>
 
   </main>
 <script>try{localStorage.setItem("zoon-lang","ru")}catch{}</script>
@@ -101,7 +103,7 @@
   const vehicleSections = new Set(["Spark","Cobalt","Lacetti","Nexia-3","Damas","Labo","Onix","Tracker","Gentra","Nissan","Volkswagen","Hyundai"]);
   function openVehicleFAQ() {
     const model = location.hash.slice(1);
-    if (vehicleSections.has(model)) location.replace("/zoon-zx-sp-5w-40-faq-ru.html" + location.hash);
+    if (vehicleSections.has(model)) location.replace("/faq-ru.html" + location.hash);
   }
   openVehicleFAQ();
   addEventListener("hashchange", openVehicleFAQ);

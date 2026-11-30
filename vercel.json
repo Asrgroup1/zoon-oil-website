@@ -1,1 +1,15 @@
-{"rewrites":[{"source":"/zoon-zx-sp-5w-40","destination":"/zoon-zx-sp-5w-40.html"}]}
+{
+  "rewrites": [
+    {
+      "source": "/zoon-zx-sp-5w-40",
+      "destination": "/zoon-zx-sp-5w-40.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/zoon-zx-sp-5w-40-faq-ru.html",
+      "destination": "/faq-ru.html",
+      "permanent": true
+    }
+  ]
+}
