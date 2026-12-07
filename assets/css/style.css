@@ -564,7 +564,9 @@ ul { list-style: none; }
 }
 .partner-band h3 { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; line-height: 1.2; color: #fff; }
 .partner-band p { color: rgba(255,255,255,0.85); margin-top: 12px; max-width: 480px; }
-.partner-band .local-market-link { display: inline-block; margin-top: 16px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.partner-band-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.partner-band .btn-ghost { color: #fff; border-color: rgba(255,255,255,.72); }
+.partner-band .btn-ghost:hover { background: #fff; color: var(--red-dark); }
 .partner-band .btn-gold {
   background: #FFFFFF;
   color: var(--red);
@@ -904,6 +906,21 @@ ul { list-style: none; }
   color: var(--red);
   display: grid; place-items: center;
 }
+.partner-directory-link { margin-top: 24px; scroll-margin-top: 100px; }
+.partner-directory { max-width: 920px; }
+.partner-directory .section-title { margin-bottom: 24px; }
+.country-list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.country-list > li { border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.country-name { display: block; padding: 16px 20px; color: var(--ink); font-weight: 700; }
+.country-list summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px; list-style: none; }
+.country-list summary::-webkit-details-marker { display: none; }
+.country-list summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--red-dark); border-bottom: 2px solid var(--red-dark); transform: rotate(45deg); margin: 0 4px 4px 0; }
+.country-list details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+.country-list summary:focus-visible { outline: 2px solid var(--red-dark); outline-offset: 2px; border-radius: 12px; }
+.country-list details { scroll-margin-top: 100px; }
+.country-contact { padding: 0 20px 20px; color: var(--text-dim); }
+.country-contact ul { display: grid; gap: 8px; margin: 16px 0; padding: 0; list-style: none; }
+.country-contact ul a { text-decoration: underline; text-underline-offset: 3px; }
 .partner-form {
   background: #FFFFFF;
   border: 1px solid var(--line);
