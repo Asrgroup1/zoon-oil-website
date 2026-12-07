@@ -86,6 +86,10 @@ const I18N = {
     "uzbekistan.address": "24A Lutfiy Street, Uchtepa district, Tashkent, Uzbekistan",
     "uzbekistan.buy": "Where to buy in Uzbekistan",
     "uzbekistan.catalogUrl": "https://lubricoil.uz/products_brands/zoon/",
+    "kazakhstan.description": "Eurasian Oil Group is the official distributor of ZOON motor oils in Kazakhstan.",
+    "kazakhstan.address": "71/66, building B3, Khabi Khaliullin Street, Almaty, Kazakhstan",
+    "kazakhstan.partner": "About Eurasian Oil Group",
+    "kazakhstan.partnerUrl": "https://asrgroup.uz/en/company/qozoq",
 
     // footer
     "footer.tagline": "Premium Korean motor oil brand. Engineered in Seoul, trusted worldwide.",
@@ -273,6 +277,10 @@ const I18N = {
     "uzbekistan.address": "우즈베키스탄 타슈켄트 우치테파구 루트피 거리 24A",
     "uzbekistan.buy": "우즈베키스탄 구매처",
     "uzbekistan.catalogUrl": "https://lubricoil.uz/products_brands/zoon/",
+    "kazakhstan.description": "Eurasian Oil Group은 카자흐스탄의 ZOON 엔진오일 공식 유통사입니다.",
+    "kazakhstan.address": "카자흐스탄 알마티 하비 할리울린 거리 71/66, B3동",
+    "kazakhstan.partner": "Eurasian Oil Group 소개",
+    "kazakhstan.partnerUrl": "https://asrgroup.uz/en/company/qozoq",
 
     "footer.tagline": "프리미엄 한국 엔진오일 브랜드. 서울에서 설계되어 전 세계가 신뢰합니다.",
     "footer.pages": "페이지",
@@ -454,6 +462,10 @@ const I18N = {
     "uzbekistan.address": "Узбекистан, Ташкент, Учтепинский район, улица Лутфи, 24А",
     "uzbekistan.buy": "Где купить в Узбекистане",
     "uzbekistan.catalogUrl": "https://lubricoil.uz/products_brands/zoon/?zoon_lang=ru",
+    "kazakhstan.description": "Eurasian Oil Group — официальный дистрибьютор моторных масел ZOON в Казахстане.",
+    "kazakhstan.address": "Казахстан, Алматы, ул. Хаби Халиуллина, 71/66, лит. Б3",
+    "kazakhstan.partner": "О компании Eurasian Oil Group",
+    "kazakhstan.partnerUrl": "https://asrgroup.uz/ru/company/qozoq",
 
     "footer.tagline": "Премиальный корейский бренд моторных масел. Разработано в Сеуле, признано во всём мире.",
     "footer.pages": "Страницы",
