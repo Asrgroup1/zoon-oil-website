@@ -564,6 +564,7 @@ ul { list-style: none; }
 }
 .partner-band h3 { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; line-height: 1.2; color: #fff; }
 .partner-band p { color: rgba(255,255,255,0.85); margin-top: 12px; max-width: 480px; }
+.partner-band .local-market-link { display: inline-block; margin-top: 16px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 .partner-band .btn-gold {
   background: #FFFFFF;
   color: var(--red);

@@ -74,6 +74,11 @@ const I18N = {
     "partner.title": "Ready to Grow With ZOON?",
     "partner.sub": "Join our global distribution network and bring Korean premium lubricants to your market.",
     "partner.cta": "Become a Partner",
+    "uzbekistan.title": "ZOON Uzbekistan",
+    "uzbekistan.description": "Contact Lubric for product availability, sales and distribution in Uzbekistan.",
+    "uzbekistan.address": "24A Lutfiy Street, Uchtepa district, Tashkent, Uzbekistan",
+    "uzbekistan.buy": "Where to buy in Uzbekistan",
+    "uzbekistan.catalogUrl": "https://lubricoil.uz/products_brands/zoon/",
 
     // footer
     "footer.tagline": "Premium Korean motor oil brand. Engineered in Seoul, trusted worldwide.",
@@ -249,6 +254,11 @@ const I18N = {
     "partner.title": "ZOON과 함께 성장할 준비가 되셨나요?",
     "partner.sub": "글로벌 유통 네트워크에 합류하여 한국 프리미엄 윤활유를 당신의 시장에 소개하세요.",
     "partner.cta": "파트너 신청",
+    "uzbekistan.title": "ZOON 우즈베키스탄",
+    "uzbekistan.description": "우즈베키스탄 내 제품 재고, 구매 및 유통은 Lubric에 문의해 주세요.",
+    "uzbekistan.address": "우즈베키스탄 타슈켄트 우치테파구 루트피 거리 24A",
+    "uzbekistan.buy": "우즈베키스탄 구매처",
+    "uzbekistan.catalogUrl": "https://lubricoil.uz/products_brands/zoon/",
 
     "footer.tagline": "프리미엄 한국 엔진오일 브랜드. 서울에서 설계되어 전 세계가 신뢰합니다.",
     "footer.pages": "페이지",
@@ -418,6 +428,11 @@ const I18N = {
     "partner.title": "Готовы расти вместе с ZOON?",
     "partner.sub": "Присоединяйтесь к нашей глобальной дистрибьюторской сети и представьте корейские премиальные масла на вашем рынке.",
     "partner.cta": "Стать партнёром",
+    "uzbekistan.title": "ZOON Uzbekistan",
+    "uzbekistan.description": "По вопросам наличия, покупки и дистрибуции продукции ZOON в Узбекистане обращайтесь в Lubric.",
+    "uzbekistan.address": "Узбекистан, Ташкент, Учтепинский район, улица Лутфи, 24А",
+    "uzbekistan.buy": "Где купить в Узбекистане",
+    "uzbekistan.catalogUrl": "https://lubricoil.uz/products_brands/zoon/?zoon_lang=ru",
 
     "footer.tagline": "Премиальный корейский бренд моторных масел. Разработано в Сеуле, признано во всём мире.",
     "footer.pages": "Страницы",
@@ -560,6 +575,9 @@ function applyLang() {
   });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => {
     el.placeholder = t(el.dataset.i18nPh);
+  });
+  document.querySelectorAll("[data-i18n-href]").forEach(el => {
+    el.href = t(el.dataset.i18nHref);
   });
   document.querySelectorAll(".lang-switch button").forEach(b => {
     b.classList.toggle("active", b.dataset.lang === lang);
